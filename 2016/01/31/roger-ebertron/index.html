@@ -58,7 +58,7 @@
   <header>
     <div class="about">
       <div class="cover-author-image">
-        <a href="/"><img src="/assets/img/profile.png" alt="Ozzie Liu"></a>
+        <a href="/"><img loading="lazy" decoding="async" src="/assets/img/profile.png" alt="Ozzie Liu"></a>
       </div>
       <div class="author-name">Ozzie Liu</div>
 
@@ -195,7 +195,7 @@ Tomatoes as of Jan. 1, 2016.</li>
 <p>He understands movies. He looks at theme, cinematography, good acting, good
 direction, and plot. So then, how can we accurately predict his rating?</p>
 
-<p><img src="/assets/img/ebert.jpg" alt="Roger Ebert" />
+<p><img loading="lazy" decoding="async" src="/assets/img/ebert.jpg" alt="Roger Ebert" />
 <em>Roger Ebert and his famous “thumbs up” pose</em></p>
 
 <p>My goal for this project is to see if we can use the reviews and ratings of the masses - general
@@ -213,7 +213,7 @@ is in fact a continuous quantitative interval.</p>
 <p>First, I perform some exploratory data analysis to get an idea of my features
 and my target. It’s simple to plot a histogram of Mr. Ebert’s movie ratings.</p>
 
-<p><img src="/assets/img/ebertron-histogram.png" alt="histogram" />
+<p><img loading="lazy" decoding="async" src="/assets/img/ebertron-histogram.png" alt="histogram" />
 <em>Historgram of Roger Ebert’s movie review ratings since 1994</em></p>
 
 <p>In the histogram each of 9 bins corresponds to one of the possible ratings that
@@ -235,7 +235,7 @@ that explains how he rates his movies.)</p>
 with a pair plot looking at movie ratings from Metacritic, IMDB, and Rotten
 Tomato’s User and Critic rating.</p>
 
-<p><img src="/assets/img/ebertron-pair.png" alt="pairplot" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/ebertron-pair.png" alt="pairplot" /></p>
 
 <p>Looking across the first row (or down the first column, same thing), we see that
 there is some correlation between Ebert’s ratings with other rating metrics.
@@ -244,14 +244,14 @@ follow in a good linear relationship.</p>
 
 <p>Let’s take a closer look at Ebert’s ratings vs. IMDB’s:</p>
 
-<p><img src="/assets/img/ebertron-imdb.png" alt="IMDB" />
+<p><img loading="lazy" decoding="async" src="/assets/img/ebertron-imdb.png" alt="IMDB" />
 <em>Scatter plot of Ebert’s ratings vs IMDB with an OLS regression line</em></p>
 
 <p>Notice how IMDB’s ratings are also left skewed. Between the two ratings, we have
 a good positive relationship with a Pearson’s correlation of 0.54. What about
 with Metacritic?</p>
 
-<p><img src="/assets/img/ebertron-metacritic.png" alt="metacritic" />
+<p><img loading="lazy" decoding="async" src="/assets/img/ebertron-metacritic.png" alt="metacritic" />
 <em>Scatter plot of Ebert’s ratings vs Metacritic scores with an OLS regression line</em></p>
 
 <p>Pearson’s correlations is higher this time: 0.68.</p>
@@ -259,7 +259,7 @@ with Metacritic?</p>
 <p>Indeed, Rotten Tomatoes ratings are also positively correlated with Ebert’s
 ratings. Here’s its relationsip with Critic and User’s ratings:</p>
 
-<p><img src="/assets/img/ebertron-rt.png" alt="rottentomatoes" />
+<p><img loading="lazy" decoding="async" src="/assets/img/ebertron-rt.png" alt="rottentomatoes" />
 <em>Scatter plot of Ebert’s ratings vs Rotten Tomatoes Critic and User review ratings.</em></p>
 
 <p>Pearson correlation shows a 0.68 and 0.42, indicating that there’s a stronger
@@ -274,7 +274,7 @@ other way around; dramas tend to emphasize on plot and storytelling than say
 comedy or horror films. Let’s look at Mr. Ebert’s distribution across the 23
 genres that he has identified in his reviews:</p>
 
-<p><img src="/assets/img/ebertron-genrehist.png" alt="genre" />
+<p><img loading="lazy" decoding="async" src="/assets/img/ebertron-genrehist.png" alt="genre" />
 <em>Boxplot of movies ratings by Mr. Ebert grouped by their movie genres.</em></p>
 
 <p>This box plot shows the distribution of the 1st to 3rd quartiles in the colored
@@ -307,7 +307,7 @@ regression.</p>
 
 <p>First, what does the model look like if we just use the various ratings as
 features?
-<img src="/assets/img/ebertron-rating-lm.png" alt="lm with just ratings" /></p>
+<img loading="lazy" decoding="async" src="/assets/img/ebertron-rating-lm.png" alt="lm with just ratings" /></p>
 
 <p>Our results show a decent R-squared of 0.464. The F-statistic, or
 Probability is almost zero, meaning that it is unlikely for this

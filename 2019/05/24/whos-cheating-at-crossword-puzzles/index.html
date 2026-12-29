@@ -58,7 +58,7 @@
   <header>
     <div class="about">
       <div class="cover-author-image">
-        <a href="/"><img src="/assets/img/profile.png" alt="Ozzie Liu"></a>
+        <a href="/"><img loading="lazy" decoding="async" src="/assets/img/profile.png" alt="Ozzie Liu"></a>
       </div>
       <div class="author-name">Ozzie Liu</div>
 
@@ -132,15 +132,15 @@
 
 <p>Just searching for the entire clue in Google Trends shows that indeed there was a spike of searches on the day the crossword was published!</p>
 
-<p><img src="/assets/img/xw-hemingway-dita.png" alt="hemingway-dita-trends" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/xw-hemingway-dita.png" alt="hemingway-dita-trends" /></p>
 
 <p>If we just isolate the clue to the subject “death in the afternoon”, we also see the spike:</p>
 
-<p><img src="/assets/img/xw-dita.png" alt="dita-trends" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/xw-dita.png" alt="dita-trends" /></p>
 
 <p>The subject of Hemingway’s book “Death in the Afternoon” is bullfighting. Since the setting was distinctly spanish, the answer here is “CORRIDA”. Looks like there is a visible spike for corrida on the same day among its typical search trends:</p>
 
-<p><img src="/assets/img/xw-corrida.png" alt="corrida-trends" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/xw-corrida.png" alt="corrida-trends" /></p>
 
 <p>By default, Google Trends show weekly data in the UI. But we can use the Python package <code class="language-plaintext highlighter-rouge">pytrends</code> to get more granular data through Google’s API</p>
 
@@ -157,7 +157,7 @@
 <span class="n">_</span><span class="p">.</span><span class="nf">set_title</span><span class="p">(</span><span class="sh">'</span><span class="s">Daily Google Search Trend Index</span><span class="sh">'</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="sh">'</span><span class="s">left</span><span class="sh">'</span><span class="p">,</span> <span class="n">fontdict</span><span class="o">=</span><span class="p">{</span><span class="sh">'</span><span class="s">fontweight</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">extra bold</span><span class="sh">'</span><span class="p">})</span>
 </code></pre></div></div>
 
-<p><img src="/assets/img/xw-dita-plt.png" alt="dita-trend-plt" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/xw-dita-plt.png" alt="dita-trend-plt" /></p>
 
 <h1 id="quantifying-spike---how-many-people-are-cheating">Quantifying Spike - How many people are cheating?</h1>
 
@@ -175,7 +175,7 @@
   <p>54 Across: Issa of “Insecure”</p>
 </blockquote>
 
-<p><img src="/assets/img/xw-issa.png" alt="issa-trends" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/xw-issa.png" alt="issa-trends" /></p>
 
 <p>The popularity of Issa Rae, star of Insecure and many other TV shows make it more difficult to spot the spike on 3/28. We’ll need a baseline. We can arbitrary decide on a baseline of 6 weeks and see what looks like with a few lines in Python:</p>
 

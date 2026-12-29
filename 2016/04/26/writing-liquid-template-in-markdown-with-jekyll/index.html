@@ -58,7 +58,7 @@
   <header>
     <div class="about">
       <div class="cover-author-image">
-        <a href="/"><img src="/assets/img/profile.png" alt="Ozzie Liu"></a>
+        <a href="/"><img loading="lazy" decoding="async" src="/assets/img/profile.png" alt="Ozzie Liu"></a>
       </div>
       <div class="author-name">Ozzie Liu</div>
 
@@ -121,7 +121,7 @@ and <code class="language-plaintext highlighter-rouge">{%</code>, which of cours
 <p>Apparently this is not a bug, but just a <a href="https://github.com/jekyll/jekyll/issues/814" target="_blank">caveat of using a templating language with markdown</a>. Well
 there are a few workarounds, here’s what I ended up doing.</p>
 
-<p><img src="/assets/img/liquid-inception-top.gif" alt="inception" />
+<p><img loading="lazy" decoding="async" src="/assets/img/liquid-inception-top.gif" alt="inception" />
 <em>Inception of raw liquid templating in liquid templating with markdown</em></p>
 
 <h1 id="workaround-1-using-liquids-raw-tag">Workaround 1: Using Liquid’s Raw Tag</h1>
@@ -130,7 +130,7 @@ there are a few workarounds, here’s what I ended up doing.</p>
 <code class="language-plaintext highlighter-rouge">Raw</code> temporarily disables tag processing until the <code class="language-plaintext highlighter-rouge">{% endraw %}</code>.
 The markdown code would then be something like this:</p>
 
-<p><img src="/assets/img/liquid-code.png" alt="method1" />
+<p><img loading="lazy" decoding="async" src="/assets/img/liquid-code.png" alt="method1" />
 <em>You won’t believe how confused Jekyll was when I try to write 2 <code class="language-plaintext highlighter-rouge">{% raw %}</code> one after another in a markdown codeblock. So I resorted to just taking a screenshot…</em></p>
 
 <p>to render this beautifully:</p>
@@ -165,7 +165,7 @@ curly brace as a string, like so:</p>
 
 <p>Then in the markdown blockcode, you can use <code class="language-plaintext highlighter-rouge">{{ page.lcb }}</code></p>
 
-<p><img src="/assets/img/liquid-code2.png" alt="2" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/liquid-code2.png" alt="2" /></p>
 
 <p>which renders in HTML nicely like this:</p>
 

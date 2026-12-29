@@ -58,7 +58,7 @@
   <header>
     <div class="about">
       <div class="cover-author-image">
-        <a href="/"><img src="/assets/img/profile.png" alt="Ozzie Liu"></a>
+        <a href="/"><img loading="lazy" decoding="async" src="/assets/img/profile.png" alt="Ozzie Liu"></a>
       </div>
       <div class="author-name">Ozzie Liu</div>
 
@@ -213,7 +213,7 @@ will be handy for some API calls.</p>
 page, there’s a unique 7 digit in the URL that’s the Event ID. Just copy that
 number:</p>
 
-<p><img src="/assets/img/stubhub-eventid.png" alt="eventid" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/stubhub-eventid.png" alt="eventid" /></p>
 
 <p>The second way involves using the <a href="https://developer.stubhub.com/store/site/pages/doc-viewer.jag?category=Search&amp;api=InventorySearchAPIv2&amp;endpoint=searchListing&amp;version=v2" target="_blank">EventSearchAPI - v2</a> much like searching for an event on the
 website. I leave this to the reader to explore.</p>
@@ -276,7 +276,7 @@ I extract just the USD amount as a new column in my dataframe:</p>
 
 <p>Here’s what the CSV file looks like now:</p>
 
-<p><img src="/assets/img/stubhub-csv.png" alt="csv" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/stubhub-csv.png" alt="csv" /></p>
 
 <h1 id="step-3---adding-event-and-venue-info">Step 3 - Adding Event and Venue Info</h1>
 
@@ -337,12 +337,12 @@ Search API in favor of version 2, but a lot of people including me, had some
 difficulty subscribing to the API. Looks like by subscribing to “All API”, it
 doesn’t include v2 yet. And clicking on InventorySearchAPI-v2 didn’t go anywhere.</p>
 
-<p><img src="/assets/img/stubhub-api.png" alt="csv" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/stubhub-api.png" alt="csv" /></p>
 
 <p>BIT I found a workaround by selecting InventorySearchAPI and then manually
 changing the URL from “v1” to “v2”.</p>
 
-<p><img src="/assets/img/stubhub-v2.png" alt="csv" /></p>
+<p><img loading="lazy" decoding="async" src="/assets/img/stubhub-v2.png" alt="csv" /></p>
 
 <p>And then subscribe it to your application! You can also just use this link:
 <a href="https://developer.stubhub.com/store/apis/info?name=InventorySearchAPI&amp;version=v2&amp;provider=runiu&amp;category=Search&amp;api=InventorySearchAPI" target="_blank">https://developer.stubhub.com/store/apis/info?name=InventorySearchAPI&amp;version=v2&amp;provider=runiu&amp;category=Search&amp;api=InventorySearchAPI</a></p>
