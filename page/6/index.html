@@ -30,178 +30,123 @@
   <meta property="og:image" content="https://ozzieliu.com/assets/img/profile.png">
   <meta name="twitter:image" content="https://ozzieliu.com/assets/img/profile.png">
 
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="shortcut icon" href="/assets/img/favicon/favicon.ico" type="image/x-icon">
+	<link rel="icon" href="/assets/img/favicon/orb.svg" type="image/svg+xml">
+	<link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
 	<link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
-	<link rel="apple-touch-icon" sizes="72x72" href="/assets/img/favicon/apple-touch-icon-72x72.png">
-	<link rel="apple-touch-icon" sizes="114x114" href="/assets/img/favicon/apple-touch-icon-114x114.png">
-	<!-- Chrome, Firefox OS and Opera -->
-	<meta name="theme-color" content="#263959">
-	<!-- Windows Phone -->
-	<meta name="msapplication-navbutton-color" content="#263959">
-	<!-- iOS Safari -->
-	<meta name="apple-mobile-web-app-status-bar-style" content="#263959">
-	<!-- Google Fonts -->
-	<link href="https://fonts.googleapis.com/css?family=PT+Serif:400,700" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css?family=Lato:300,400,700" rel="stylesheet">
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="/assets/fonts/font-awesome/css/font-awesome.min.css">
-	<!-- Styles -->
-	<link rel="stylesheet" href="/assets/css/main.css">
+	<meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 
 <body>
+  <header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="orb" width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="26" r="18"/><path d="M21 20A13 13 0 0 1 28 13" stroke-width="2.4"/><path d="M24 42L20 52H44L40 42"/><path d="M16 56H48"/></svg>
+<span>The Land of Oz</span></a>
+    <ul class="nav-links">
+      <li><a href="/projects/">Archive</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/feed.xml">RSS</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <div class="wrapper">
-    <aside class="sidebar">
-  <header>
-    <div class="about">
-      <div class="cover-author-image">
-        <a href="/"><img loading="lazy" decoding="async" src="/assets/img/profile.png" alt="Ozzie Liu"></a>
-      </div>
-      <div class="author-name">Ozzie Liu</div>
+  <main class="container page">
+  <section class="post-list" aria-label="Posts">
 
-      <p>The Land of Oz</p>
-
-      <p class="about-quote">"...to embark upon a hazardous and technically unexplainable journey into the outer stratosphere" of data science.</p>
-
-      <h3 class="contact-title">.</h3>
-
-      <!--p><a href="/about">About Ozzie</a></p>
-      <p><a href="/projects">Projects</a></p-->
-      <p><a href="/contact">Contact me</a></p>
+  <article class="post-item">
+    <div class="post-item-text">
+      <p class="meta"><time datetime="2016-01-29T22:00:00-08:00">Jan 29, 2016</time> · metis</p>
+      <h2><a href="/2016/01/29/metis-week-2-3/">Week 2 and 3 at Metis</a></h2>
+      <p class="excerpt">Week 3 of Metis Datascience Bootcamp just wrapped up today with project presentations of our 2nd project. My project on movie data will be featured in next post, but here’s what else we’ve done in the past 2 weeks, including...</p>
     </div>
-  </header> <!-- End Header -->
+    
+  </article>
 
-  <footer>
-    <section class="contact">
-      <h3 class="contact-title">Contact me</h3>
-      <ul>
-        
-          <li><a href="https://twitter.com/ozzieliu" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-        
-        
-          <li class="github"><a href="https://github.com/ozzieliu" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
-        
-        
-          <li class="linkedin"><a href="https://www.linkedin.com/in/ozzieliu" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-        
-        <li class="rss"><a href="/feed.xml" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
-        
-          <li class="email"><a href="/contact" aria-label="Contact"><i class="fa fa-envelope-o" aria-hidden="true"></i></a></li>
-        
-      </ul>
-    </section> <!-- End Section Contact -->
-    <div class="copyright">
-      <p>version 2.0 (emerald city)<br>
-      2026 &copy; Ozzie Liu</p>
-    </div>
-  </footer> <!-- End Footer -->
-</aside> <!-- End Sidebar -->
-<div class="content-box clearfix">
-  
-<article class="post">
-  
-  
-  <div class="post-content">
-    <h2 class="post-title"><a href="/2016/01/29/metis-week-2-3/">Week 2 and 3 at Metis</a></h2>
-    <!-- <p>Week 3 of Metis Datascience Bootcamp just wrapped up today with project presentations of our 2nd project. My project on movie data will be featured...</p> -->
-    <p>Week 3 of Metis Datascience Bootcamp just wrapped up today with project presentations
-of our 2nd project. My project on movie data
-will be featured in next post, but here’s what else we’ve done in the past 2 weeks,
-including linear regression, web scraping, and statistics…
-</p>
-    <span class="post-date">Jan 29, 2016</span>
-    <!-- <span class="post-words">4 minute read</span> -->
-  </div>
-</article>
-
-<article class="post">
-  
-    <a class="post-thumbnail" style="background-image: url(/assets/img/radio.jpg)" href="/2016/01/28/liv-buli-next-big-sound-talks/"></a>
-  
-  <div class="post-content">
-    <h2 class="post-title"><a href="/2016/01/28/liv-buli-next-big-sound-talks/">Liv Buli of Next Big Sound Talks to Metis Data Science</a></h2>
-    <!-- <p>Every student at the bootcamp were staying late and working through the night on their movie data project, so it was a very nice break...</p> -->
-    <p>Every student at the bootcamp were staying late and working through the night on
+  <article class="post-item">
+    <div class="post-item-text">
+      <p class="meta"><time datetime="2016-01-28T23:00:00-08:00">Jan 28, 2016</time> · metis</p>
+      <h2><a href="/2016/01/28/liv-buli-next-big-sound-talks/">Liv Buli of Next Big Sound Talks to Metis Data Science</a></h2>
+      <p class="excerpt">Every student at the bootcamp were staying late and working through the night on
 their movie data project, so it was a very nice break when our guest speaker Liv
 Buli came to speak to us on Thursday night…
 </p>
-    <span class="post-date">Jan 28, 2016</span>
-    <!-- <span class="post-words">2 minute read</span> -->
-  </div>
-</article>
+    </div>
+    
+    <a class="post-item-thumb" href="/2016/01/28/liv-buli-next-big-sound-talks/" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/radio.jpg" alt=""></a>
+    
+  </article>
 
-<article class="post">
-  
-  
-  <div class="post-content">
-    <h2 class="post-title"><a href="/2016/01/23/data-science-in-insurance/">Investigation: Data Science in Insurance</a></h2>
-    <!-- <p>At Metis, investigations are a chance for students to present a topic in machine learning or data science more broadly. I looked into Natural Language...</p> -->
-    <p>At Metis, investigations are a chance for students to present a topic in machine
+  <article class="post-item">
+    <div class="post-item-text">
+      <p class="meta"><time datetime="2016-01-23T10:04:00-08:00">Jan 23, 2016</time> · data science</p>
+      <h2><a href="/2016/01/23/data-science-in-insurance/">Investigation: Data Science in Insurance</a></h2>
+      <p class="excerpt">At Metis, investigations are a chance for students to present a topic in machine
 learning or data science more broadly. I looked into Natural Language Processing
 and offered a glimpse of my experience with data science in insurance.
 </p>
-    <span class="post-date">Jan 23, 2016</span>
-    <!-- <span class="post-words">4 minute read</span> -->
-  </div>
-</article>
+    </div>
+    
+  </article>
 
-<article class="post">
-  
-    <a class="post-thumbnail" style="background-image: url(/assets/img/foobar.png)" href="/2016/01/17/foobar/"></a>
-  
-  <div class="post-content">
-    <h2 class="post-title"><a href="/2016/01/17/foobar/">foobar</a></h2>
-    <!-- <p>Last week, something weird happened on a Google search page. I was searching for “list comprehensions” when part of the result page right underneath the...</p> -->
-    <p>Last week, something weird happened on a Google search page. I was searching for
+  <article class="post-item">
+    <div class="post-item-text">
+      <p class="meta"><time datetime="2016-01-17T02:26:00-08:00">Jan 17, 2016</time> · programming</p>
+      <h2><a href="/2016/01/17/foobar/">foobar</a></h2>
+      <p class="excerpt">Last week, something weird happened on a Google search page. I was searching for
 “list comprehensions” when part of the result page right underneath the search
 field opened up with a black header.
 </p>
-    <span class="post-date">Jan 17, 2016</span>
-    <!-- <span class="post-words">2 minute read</span> -->
-  </div>
-</article>
+    </div>
+    
+    <a class="post-item-thumb" href="/2016/01/17/foobar/" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/foobar.png" alt=""></a>
+    
+  </article>
 
-<article class="post">
-  
-  
-  <div class="post-content">
-    <h2 class="post-title"><a href="/2016/01/15/metis-week-1/">Week 1 at Metis</a></h2>
-    <!-- <p>Just wrapped the first week at Metis with our first project presentation and here are some of the cool stuff that I learned: Week 1...</p> -->
-    <p>Just wrapped the first week at Metis with our first project presentation and here
+  <article class="post-item">
+    <div class="post-item-text">
+      <p class="meta"><time datetime="2016-01-15T23:41:00-08:00">Jan 15, 2016</time> · metis</p>
+      <h2><a href="/2016/01/15/metis-week-1/">Week 1 at Metis</a></h2>
+      <p class="excerpt">Just wrapped the first week at Metis with our first project presentation and here
 are some of the cool stuff that I learned:
 </p>
-    <span class="post-date">Jan 15, 2016</span>
-    <!-- <span class="post-words">5 minute read</span> -->
-  </div>
-</article>
+    </div>
+    
+  </article>
+
+</section>
 
 
-<div class="container">
-  <nav class="pagination" role="pagination">
-    <ul>
-      
-        
-        <p><a class="newer-posts" href="/page/5/"><i class="fa fa-long-arrow-left" aria-hidden="true"></i></a></p>
-        
-      
-
-      <p><span class="page-number">Page 6 of 7</span></p>
-
-      
-      <p><a class="older-posts" href="/page/7/"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></p>
-      
-    </ul>
-  </nav>
-</div>
-
-
-</div>
-
-  </div>
+<nav class="pagination" aria-label="Pages">
   
+    <a href="/page/5/">&larr; Newer</a>
+  
+  <span class="page-number">Page 6 of 7</span>
+  
+    <a href="/page/7/">Older &rarr;</a>
+  
+</nav>
+
+
+
+</main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span>version 3.0 (ruby slippers) · 2026 &copy; Ozzie Liu</span>
+    <ul class="footer-links">
+      <li><a href="https://github.com/ozzieliu" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ozzieliu" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://twitter.com/ozzieliu" rel="noopener">Twitter</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
   
 </body>
 </html>
