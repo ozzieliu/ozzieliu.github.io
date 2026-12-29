@@ -1,0 +1,1615 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://ozzieliu.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://ozzieliu.com/" rel="alternate" type="text/html" /><updated>2026-12-28T19:19:18-08:00</updated><id>https://ozzieliu.com/feed.xml</id><title type="html">The Land of Oz</title><subtitle>Journey to Data Science
+</subtitle><author><name>Ozzie Liu</name></author><entry><title type="html">2022 Update</title><link href="https://ozzieliu.com/2022/02/15/2022-update/" rel="alternate" type="text/html" title="2022 Update" /><published>2022-02-15T21:00:00-08:00</published><updated>2022-02-15T21:00:00-08:00</updated><id>https://ozzieliu.com/2022/02/15/2022-update</id><content type="html" xml:base="https://ozzieliu.com/2022/02/15/2022-update/"><![CDATA[<p>It’s hard to believe that it’s been 3 years since my last published blog post
+<sup>(1)</sup>. The world looks very different now, but I was fortunate to be at
+a few high growth companies fueled by stay-at-home environments: Daily
+Harvest and Peloton. Since last week, I have a rare chance to take a break from
+nonstop cycling and reset; to look back at the challenges I tackled and
+look ahead to see what I want to do next…</p>
+
+<!--more-->
+
+<p><a id="iWxxUmorRdJWGaVkcCcSTg" class="gie-single" href="http://www.gettyimages.com/detail/1157745282" target="_blank" style="color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;">Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'iWxxUmorRdJWGaVkcCcSTg',sig:'sr8gMkUkH8zkkdCdtWGFi5JS15rrEv7il4EuD0JCOr0=',w:'509px',h:'339px',items:'1157745282',caption: true ,tld:'com',is360: false })});</script><script src="//embed-cdn.gettyimages.com/widgets.js" charset="utf-8" async=""></script></p>
+
+<h2 id="marketing-x-data-science">Marketing x Data Science</h2>
+
+<p>I found that Marketing Data Science or Marketing Analytics can a pretty niche
+field where I can list a bunch of nouns and acronyms to show what I’ve worked on
+in the past 6-7 years:
+measurement, incrementality, experimentation, optimization, personalization,
+analytics engineering, MMM, attribution, multi-touch attribution, forecasting,
+CDP, customer segmentation, yada yada yada… and well <em>iykyk</em>.</p>
+
+<p>But what makes this field really fun is that the challenges are always
+different. Well, the business questions we’re answering is usually the same:</p>
+
+<ul>
+  <li>How can we drive more awareness</li>
+  <li>How can we drive more response</li>
+  <li>How can we drive more sales</li>
+  <li>Are we doing it efficiently and effectively?</li>
+  <li>What should we do next?</li>
+</ul>
+
+<p>But the circumstances and the analytical approach are always different. There
+isn’t one model or solution to easily answer all of these questions! It really
+is a combination of understanding marketing, behaviorial economics, and
+analytical methodologies to narrow down the answer.</p>
+
+<p>Over the next few weeks, I want to look back at past problems I’ve solved
+(maybe with made up scenarios) and dive into an exciting field of
+<strong>causal inference</strong> to measure the results of a specific business action. In
+other words, it’s a statistical method to try to prove that correlation can be
+causation and subsequently, what can we learn and repeat from the test!</p>
+
+<p><img src="/assets/img/ahead.png" alt="raw" width="250" /></p>
+
+<p>Well besides doing Wordle everyday and continuing my NYT crossword puzzle
+streak (1,480 days or 4 years!). I plan on using the down time to reset and
+think about what matters to me the most (and beneficial for my career). Who
+knows, I might start constructing crossword puzzles too!</p>
+
+<p>I had the opportunity to sell everything from baseball tickets, streaming
+video, mattresses, smoothies, and stationary bikes. But I also loved when I got
+to use data for good through a number of pro bono projects with DataKind and
+a non-profit organizations (blog post coming soon).</p>
+
+<p>Stay tuned or feel free to reach out!</p>
+
+<p><em>Notes</em></p>
+
+<p>(1) I had started blog post in March 2020, but before the world locked down
+overnight. I might bring those series back though.</p>]]></content><author><name>Ozzie Liu</name></author><category term="marketing-analytics" /><category term="data-science" /><category term="update" /><summary type="html"><![CDATA[What's new?]]></summary></entry><entry><title type="html">Are people “cheating” on crossword puzzles?</title><link href="https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/" rel="alternate" type="text/html" title="Are people “cheating” on crossword puzzles?" /><published>2019-05-24T10:00:00-07:00</published><updated>2019-05-24T10:00:00-07:00</updated><id>https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles</id><content type="html" xml:base="https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/"><![CDATA[<p>I’ve been solving crossword puzzles for more than 15 years now. While I don’t cheat by Googling the clues, I do allow myself to research esoteric clues on Wikipedia to learn about them. However, I can’t help but notice the growing number of websites dedicated to just crossword puzzle answers. How many people are actually searching the web for these answers? Who’s “cheating”? Can we quantify this?</p>
+
+<!--more-->
+
+<h1 id="using-google-trends">Using Google Trends</h1>
+
+<p>Fortunately, we have an excellent resource to help us determine this: <strong>Google Trends!</strong> This is an invaluable tool in my professional career and personal musings as it tracks what people are searching for. At work, it becomes a proxy of consumer interests and brand awareness. We can measure engagement of TV advertising by assume that a percentage of viewers might be piqued by our brand’s ad and search for the brand on Google. In this case, we can see when people are searching for specific crossword puzzle clues to get the answers.</p>
+
+<p>It would be helpful to understand that Google doesn’t actually show exact search volumes of specific keywords, they present a normalized index from a sampled percentage of actual searches within the timeframe of our request. Here are some <a href="https://support.google.com/trends/answer/4365533?hl=en" target="_blank">more details from Google</a>.</p>
+
+<h2 id="example">Example</h2>
+
+<p>Let’s use a clue from a crossword puzzle clue from 3/28/2019 as a demonstration:</p>
+
+<blockquote>
+  <p>2 Down: Subject of Hemingway’s “Death in the Afternoon”</p>
+</blockquote>
+
+<p>Just searching for the entire clue in Google Trends shows that indeed there was a spike of searches on the day the crossword was published!</p>
+
+<p><img src="/assets/img/xw-hemingway-dita.png" alt="hemingway-dita-trends" /></p>
+
+<p>If we just isolate the clue to the subject “death in the afternoon”, we also see the spike:</p>
+
+<p><img src="/assets/img/xw-dita.png" alt="dita-trends" /></p>
+
+<p>The subject of Hemingway’s book “Death in the Afternoon” is bullfighting. Since the setting was distinctly spanish, the answer here is “CORRIDA”. Looks like there is a visible spike for corrida on the same day among its typical search trends:</p>
+
+<p><img src="/assets/img/xw-corrida.png" alt="corrida-trends" /></p>
+
+<p>By default, Google Trends show weekly data in the UI. But we can use the Python package <code class="language-plaintext highlighter-rouge">pytrends</code> to get more granular data through Google’s API</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">pytrends.request</span> <span class="kn">import</span> <span class="n">TrendReq</span>
+<span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+<span class="kn">import</span> <span class="n">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+
+<span class="n">pytrends</span> <span class="o">=</span> <span class="nc">TrendReq</span><span class="p">(</span><span class="n">hl</span><span class="o">=</span><span class="sh">'</span><span class="s">en-US</span><span class="sh">'</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="mi">360</span><span class="p">)</span>
+<span class="n">kw_list</span> <span class="o">=</span> <span class="p">[</span><span class="sh">"</span><span class="s">death in the afternoon</span><span class="sh">"</span><span class="p">]</span>
+<span class="n">pytrends</span><span class="p">.</span><span class="nf">build_payload</span><span class="p">(</span><span class="n">kw_list</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="sh">'</span><span class="s">today 3-m</span><span class="sh">'</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="sh">''</span><span class="p">,</span> <span class="n">gprop</span><span class="o">=</span><span class="sh">''</span><span class="p">)</span>
+
+<span class="n">trend_df</span> <span class="o">=</span> <span class="n">pytrends</span><span class="p">.</span><span class="nf">interest_over_time</span><span class="p">()</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">.</span><span class="nf">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">_</span><span class="p">.</span><span class="nf">set_title</span><span class="p">(</span><span class="sh">'</span><span class="s">Daily Google Search Trend Index</span><span class="sh">'</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="sh">'</span><span class="s">left</span><span class="sh">'</span><span class="p">,</span> <span class="n">fontdict</span><span class="o">=</span><span class="p">{</span><span class="sh">'</span><span class="s">fontweight</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">extra bold</span><span class="sh">'</span><span class="p">})</span>
+</code></pre></div></div>
+
+<p><img src="/assets/img/xw-dita-plt.png" alt="dita-trend-plt" /></p>
+
+<h1 id="quantifying-spike---how-many-people-are-cheating">Quantifying Spike - How many people are cheating?</h1>
+
+<p>Can we quantify the spike? <strong>Yes - relatively</strong>. For reference, Google explains its index as:</p>
+
+<blockquote>
+  <p>Numbers represent search interest relative to the highest point on the chart for the given region and time. A value of 100 is the peak popularity for the term. A value of 50 means that the term is half as popular. A score of 0 means there was not enough data for this term.</p>
+</blockquote>
+
+<p>So if the number of searches on a national scale remains constant, and a topic with 1,000 average searches sees a spike up to a peak of 10,000 searches, then we can expect the index to go from 10 to 100.</p>
+
+<p>But what do we measure the spike to? It’s easy to see a spike for esoteric clues whose search trends might usually be low, but when it’s a relatively popular subject, we need a way to measure the uplift by defining a baseline. Look at this popular clue and its search trend:</p>
+
+<blockquote>
+  <p>54 Across: Issa of “Insecure”</p>
+</blockquote>
+
+<p><img src="/assets/img/xw-issa.png" alt="issa-trends" /></p>
+
+<p>The popularity of Issa Rae, star of Insecure and many other TV shows make it more difficult to spot the spike on 3/28. We’ll need a baseline. We can arbitrary decide on a baseline of 6 weeks and see what looks like with a few lines in Python:</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="k">def</span> <span class="nf">get_daily_trends</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">pytrends</span><span class="p">):</span>
+    <span class="n">kw_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">keyword</span><span class="p">]</span>
+    <span class="n">pytrends</span><span class="p">.</span><span class="nf">build_payload</span><span class="p">(</span><span class="n">kw_list</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="sh">'</span><span class="s">today 12-m</span><span class="sh">'</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="sh">''</span><span class="p">,</span> <span class="n">gprop</span><span class="o">=</span><span class="sh">''</span><span class="p">)</span>
+    <span class="n">trend_df</span> <span class="o">=</span> <span class="n">pytrends</span><span class="p">.</span><span class="nf">interest_over_time</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">trend_df</span>
+
+<span class="k">def</span> <span class="nf">calculate_uplift</span><span class="p">(</span><span class="n">trend_df</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">spike_week</span><span class="p">,</span> <span class="n">baseline_window</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">baseline_week_start</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">.</span><span class="nf">strptime</span><span class="p">(</span><span class="n">spike_week</span><span class="p">,</span> <span class="sh">'</span><span class="s">%Y-%m-%d</span><span class="sh">'</span><span class="p">)</span> <span class="o">-</span> <span class="nf">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="n">baseline_window</span><span class="p">)</span>
+    <span class="n">baseline_week_end</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">.</span><span class="nf">strptime</span><span class="p">(</span><span class="n">spike_week</span><span class="p">,</span> <span class="sh">'</span><span class="s">%Y-%m-%d</span><span class="sh">'</span><span class="p">)</span> <span class="o">-</span> <span class="nf">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">baseline_average</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">[</span><span class="n">baseline_week_start</span><span class="p">:</span><span class="n">baseline_week_end</span><span class="p">][</span><span class="n">keyword</span><span class="p">].</span><span class="nf">mean</span><span class="p">()</span>
+    <span class="n">spike_value</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">[</span><span class="n">spike_week</span><span class="p">:</span><span class="n">spike_week</span><span class="p">][</span><span class="n">keyword</span><span class="p">].</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">spike_value</span> <span class="o">/</span> <span class="n">baseline_average</span>
+
+
+<span class="n">keyword</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Issa of </span><span class="sh">"</span><span class="s">Insecure</span><span class="sh">"'</span>
+<span class="n">issa_df</span> <span class="o">=</span> <span class="nf">get_daily_trends</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">pytrends</span><span class="p">)</span>
+<span class="nf">calculate_uplift</span><span class="p">(</span><span class="n">issa_df</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="sh">'</span><span class="s">2019-03-24</span><span class="sh">'</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+
+<span class="o">&gt;&gt;&gt;</span> <span class="n">Uplift</span> <span class="n">of</span> <span class="mf">2.74</span><span class="n">x</span>
+</code></pre></div></div>
+
+<p>Now I can calculate the difference between the crossword puzzle’s published date or week to determine a multiplier (or percent increase) over a period of time before.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Index Change</th>
+      <th>Multiplier</th>
+      <th>% Increase</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>50 -&gt; 100</td>
+      <td>2x</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>25 -&gt; 100</td>
+      <td>4x</td>
+      <td>200%</td>
+    </tr>
+    <tr>
+      <td>10 -&gt; 100</td>
+      <td>10x</td>
+      <td>900%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="evaluating-an-entire-puzzle">Evaluating an Entire Puzzle</h1>
+
+<p>Now I’m ready to apply my “cheating algorithm” to an entire puzzle. With my New York Times crossword subscription, I’m able to retrieve a JSON file of the puzzle, and I can iterate through the clues and search on Google Trends. For the March 28th puzzle, here’s a list of “tough” clues that received an increase amount of searches.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Clue</th>
+      <th>Multiplier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1A: Volunteer’s Offer</td>
+      <td>2.34</td>
+    </tr>
+    <tr>
+      <td>2D: Subject of Hemingway’s “Death in the Afternoon”</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>4D: Label on some packages of jerky</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <td>9A: Nickname for Cleveland Browns fans</td>
+      <td>50</td>
+    </tr>
+    <tr>
+      <td>23A: Down Under predator</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>25D: Banned pollutants</td>
+      <td>4.38</td>
+    </tr>
+    <tr>
+      <td>32A: Bonny miss</td>
+      <td>2.52</td>
+    </tr>
+    <tr>
+      <td>54A: Issa of Insure</td>
+      <td>1.88</td>
+    </tr>
+    <tr>
+      <td>55A: Boston Garden legend Bobby</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>59D: Cocoon dwellers</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This quick analysis shows that yes, people are indeed cheating by Googling the clues for specific answers. What’s funny to me is that even a meta clue like 64 across that relates to the theme of the puzzle saw a 25x increase in searches:</p>
+
+<blockquote>
+  <p>64A: Request needed to understand four clues in this puzzle</p>
+</blockquote>
+
+<h1 id="coming-up">Coming Up</h1>
+
+<p>In part 2 and 3 of this series, I’ll explore what kind of people are cheating with more Google Trend data, and how I might estimate puzzle difficulties just based on search volume. I’d assume easier puzzles on Monday would have less “cheat” compared to Saturday, but we’ll see!</p>]]></content><author><name>Ozzie Liu</name></author><category term="python" /><category term="crosswords" /><summary type="html"><![CDATA[Using Google Trends to find out if people are searching the web for crossword puzzles answers]]></summary></entry><entry><title type="html">2018 Update: Marketing Analytics at Casper</title><link href="https://ozzieliu.com/2018/09/29/2018-update-marketing-analytics-at-casper/" rel="alternate" type="text/html" title="2018 Update: Marketing Analytics at Casper" /><published>2018-09-29T10:00:00-07:00</published><updated>2018-09-29T10:00:00-07:00</updated><id>https://ozzieliu.com/2018/09/29/2018-update-marketing-analytics-at-casper</id><content type="html" xml:base="https://ozzieliu.com/2018/09/29/2018-update-marketing-analytics-at-casper/"><![CDATA[<p>Every so often in the NYC tech scene, I’ll meet someone who had read my blog and was curious to see what I’ve been to recently. I’ve been doing a lot of data work, but haven’t had a chance to keep my blog up to date. So here’s a quick update!</p>
+
+<!--more-->
+
+<h1 id="marketing-analytics-at-casper">Marketing Analytics at Casper</h1>
+
+<p>This past year at Casper’s Marketing Analytics team had been incredibly fulfilling for me as I generated insights and recommendations that directly influence the marketing team’s direction.</p>
+
+<p>It’s exciting to grow with a company like Casper especially considering all the successes and awareness that the brand has. My job is to make sure that we’re spending the marketing budget wisely by being analytical and rigorous in how we measure the performance of marketing campaigns. There’s been a few different themes:</p>
+
+<ol>
+  <li>
+    <p>Working with acquisition channel managers to think about the best way to optimize their channels especially around offline channels such as TV, radio, and podcast.</p>
+  </li>
+  <li>
+    <p>QA and design of data warehouse and surface accurate data in an user friendly and intuitive dashboards in Looker, our BI tool.</p>
+  </li>
+  <li>
+    <p>Testing and experimenting with marketing campaigns to measure incrementality and effectiveness</p>
+  </li>
+  <li>
+    <p>Telling the story of Casper customers by segmentation and customer lifetime value modeling to boost retention, referrals, and email engagement</p>
+  </li>
+  <li>
+    <p>Optimizing the full acquisition portfolio by improving our marketing mix modeling, forecasting, budget planning, and experimentation with large budget shifts to balance marketing efficiency and boosting company growth.</p>
+  </li>
+</ol>
+
+<h1 id="advanced-analytics-at-mlbam">Advanced Analytics at MLBAM</h1>
+
+<p>Right before Casper, I was at MLB Advanced Media working on interesting challenges as well. Our team on Advanced Analytics consulted for all 30 baseball clubs and helped them use machine learning to build lead scoring models with the goal to retain season ticket holders and upselling single ticket purchasers to increase attendance. We also worked on TV streaming applications such as MLB.TV and our partners with churn prediction, recommendation system, customer lifetime value models, and predicting attendance.</p>
+
+<h1 id="side-hustle">Side Hustle:</h1>
+
+<p>On the side, I’m still been very interested in crossword puzzles - with a 240 day streak on the New York Times crossword - and starting to think about building and submitting my own puzzles. I’m advising at an ecommerce startup that I helped start a few years ago and still seing 45% year over year growth. I’m also freelance managing paid search campaigns for local small businesses.</p>
+
+<h1 id="reach-out">Reach Out</h1>
+
+<p>I’m always happy to chat about anything related to data. And marketing analytics. Feel free to reach out to me over <a href="https://www.linkedin.com/in/ozzieliu" target="_blank">LinkedIn</a> or send me a <a href="/contact">message</a>!</p>]]></content><author><name>Ozzie Liu</name></author><category term="data-science" /><summary type="html"><![CDATA[Update of what Ozzie's been up to in the past few years]]></summary></entry><entry><title type="html">Mapping Legal Permanent Residents with DataKind and ILRC</title><link href="https://ozzieliu.com/2017/08/15/datakind-ilrc-nac-visualizing-lpr/" rel="alternate" type="text/html" title="Mapping Legal Permanent Residents with DataKind and ILRC" /><published>2017-08-15T17:01:00-07:00</published><updated>2017-08-15T17:01:00-07:00</updated><id>https://ozzieliu.com/2017/08/15/datakind-ilrc-nac-visualizing-lpr</id><content type="html" xml:base="https://ozzieliu.com/2017/08/15/datakind-ilrc-nac-visualizing-lpr/"><![CDATA[<p>I recently volunteered with <a href="http://www.datakind.org" target="_blank">DataKind</a> and had the chance to lead a team of fellow volunteer data scientists on a six-month long pro-bono project for the
+<a href="https://www.ilrc.org/" target="_blank">Immigrant Legal Resource Center’s (ILRC)</a>
+<a href="http://newamericanscampaign.org/" target="_blank">New Americans Campaign</a> to analyze and visualize the demographics and geography of lawful permanent residents eligible for naturalization<!--more-->, allowing Campaign partners to be more effective in their outreach and naturalization work.</p>
+
+<h1 id="background">Background</h1>
+
+<h2 id="my-motivation">My Motivation</h2>
+
+<p>I’m always interested in using my data science skills to make a difference in the community around me. So when I heard about <a href="http://www.datakind.org" target="_blank">DataKind’s</a> mission to harness the power of data with impactful projects to solve social and humanitarian problems, I knew I wanted to be part of it! In the fall of 2016, I had the opportunity to work on a project with the ILRC to help immigrant communities pursuing U.S. citizenship receive legal assistance to aid in the process. As a second generation immigrant, this topic is near and dear to my heart. I have family members that have been long time green card holders but never took the step in applying for citizenship, which means  they are missing out on possible civic engagement and additional benefits. Moreover, the new administration’s stance against immigrant groups has made this work even more urgent.</p>
+
+<h2 id="the-partners-ilrc-and-the-new-americans-campaign">The Partners: ILRC and the New Americans Campaign</h2>
+
+<p>The <a href="https://www.ilrc.org/" target="_blank">Immigrant Legal Resource Center (ILRC)</a> works with immigrants, community organizations, legal professionals, law enforcement, and policy makers to build a democratic society that values diversity and the rights of all people. The ILRC’s mission is to protect and defend the fundamental rights of immigrant families and communities. Led by the ILRC, the New Americans Campaign is a diverse nonpartisan national network of respected immigration organizations, legal services providers, faith-based organizations, immigrant rights groups, foundations and community leaders. The Campaign transforms the way aspiring citizens navigate the path to becoming new Americans. It is committed to connecting lawful permanent residents (LPRs) to trusted legal assistance and critical information that simplifies the naturalization process.</p>
+
+<h1 id="the-goal">The Goal</h1>
+
+<p>The ILRC wanted to be able to visualize the geographic and demographic makeup of LPRs that are eligible for naturalization so that New Americans Campaign partners could identify those that might require the Campaign’s assistance.</p>
+
+<h2 id="the-data">The Data</h2>
+
+<p>There is a good amount of data around immigrants and LPRs in the U.S. including sources such as:</p>
+
+<ul>
+  <li><a href="https://www.census.gov/topics/population/foreign-born.html" target="_blank">US Census Bureau</a></li>
+  <li><a href="https://www.census.gov/data/developers/data-sets/acs-migration-flows.html" target="_blank">American Community Survey</a></li>
+  <li><a href="https://www.uscis.gov/tools/reports-studies/immigration-forms-data" target="_blank">US Citizenship and Immigration Services</a></li>
+  <li><a href="https://www.dhs.gov/immigration-statistics" target="_blank">Homeland Security</a></li>
+</ul>
+
+<p>There are also several research organizations who work extensively with this immigrant population, and their work was tremendously helpful to our project. These partners include:</p>
+
+<ul>
+  <li><a href="http://cmsny.org/naturalization-by-puma/" target="_blank">Center for Migration Studies</a></li>
+  <li><a href="https://dornsife.usc.edu/csii/eligible-to-naturalize-map/" target="_blank">USC’s Center of Immigrant Integration</a></li>
+</ul>
+
+<p>Although much of the data around immigrants and LPRs is public and available to the ILRC and its partners, it is not easy to navigate the many disparate websites or download large spreadsheets of numbers. We wanted to help make this information more accessible to the organizations that are serving this immigrant community.</p>
+
+<p>Our team leveraged the excellent research that has already been done by CMS and CSII, which estimates the demographic and characteristics of immigrant populations at a detailed geographic level using <a href="https://www.census.gov/geo/reference/puma.html" target="_blank">PUMA</a>. We then compared this with the New Americans Campaign’s internal data to gauge the effectiveness of past outreach and to find new opportunities for local partners.</p>
+
+<h1 id="visualizing-lprs">Visualizing LPRs</h1>
+
+<p>After cleaning and wrangling the data, we started the visualization process. We wanted to develop an easy-to-use map that would show the appropriate characteristics of lawful permanent residents in corresponding PUMA area. Once we converted our data with PUMA’s shape files into a GeoJSON, we were able to create the visualization using D3.js.</p>
+
+<p><img src="/assets/img/nac-d3.png" alt="d3" />
+<em>Initial visualization of demographic by PUMA using D3.js</em></p>
+
+<p>Next, we attempted to add functionality and usability with off-the-shelf solution
+such as CartoDB:</p>
+
+<iframe width="100%" height="520" frameborder="0" src="https://ozzieliu.carto.com/builder/63dab8aa-e450-11e6-aa96-0ecd1babdde5/embed" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" oallowfullscreen="" msallowfullscreen=""> </iframe>
+<p><span class="caption">Interactive map of Spanish speakers and education levels
+using CartoDB</span></p>
+
+<p>We extensively tested tools such as CARTO, Mapbox, and Tableau that generated great looking visualizations, but we were concerned about the maintenance cost to the partner and the limitation of free tier levels that require opening up the Campaign’s internal data to the public. With help from DataKind’s in-house team of data scientists, we were able to develop a fully functional web app that uses Leaflet.js to serve as an interactive map that looks great and is flexible.</p>
+
+<p><img src="/assets/img/nac-final.png" alt="leaflet" />
+<em>Final prototype of the tool showing LPRs with Bachelor degree and higher in the
+NYC metro area</em></p>
+
+<p>Above is the final version of the app that we provided to the ILRC and New Americans Campaign partners. The left hand side is an interactive map that shows the raw number of LPRs given a selected characteristic by PUMA areas. On the right is a detailed view of each characteristic of the selected areas.</p>
+
+<h1 id="wrapping-up">Wrapping Up</h1>
+
+<p>After the project was completed, I had the chance to join Campaign partners in Chicago for the national New Americans Campaign Conference, where I led three workshops to unveil and demo the tool we had developed to all the attendees. I encouraged everyone to get out their laptops and smartphones, and actually play with the map as I presented the features. We then discussed the ways this tool could potentially help Campaign partners be more effective.</p>
+
+<p><img src="/assets/img/nac-presentation.jpg" alt="presentation" />
+<em>Me leading a live demo of the tool at the 2017 New Americans Campaign Conference in Chicago</em></p>
+
+<h1 id="potential-impact">Potential Impact</h1>
+
+<p>The feedback from the partners after the workshops was overwhelmingly positive (I even got some hugs). For some, this was the first time that the data was presented in a way that they could both understand and immediately use.</p>
+
+<p>Together we brainstormed some of the ways that this tool could help the partners:</p>
+
+<ul>
+  <li>Now that areas where certain demographics and characteristics were once unclear, were now apparent, more targeted and   effective outreach could be planned. One partner in Florida had planned to make a 6-hour roundtrip drive, twice a week, to be able to reach out to a specific immigrant group in the area. After using the map at the workshop, he discovered that a population with the same demographics he wanted to reach out to existed just 30 minutes away from his office.</li>
+  <li>Partners could use this tool to better prepare for offsite events or office visits, target outreach and plan necessary resources. For example:
+    <ul>
+      <li>Partners would be able to know in advance if they are serving an area where there is not a high-level of fluency in English, so that they could have translators on site.</li>
+      <li>Partners could identify LPRs that are younger and more computer savvy, and introduce them to <a href="https://www.citizenshipworks.org/" target="_blank">Citizenshipworks</a>, a “TurboTax” like program that can expedite the naturalization application form-filling process.</li>
+      <li>Partners could find LPRs that have lower income, as they may qualify for a fee-waiver.</li>
+      <li>Partners could develop more strategic planning to expand to new areas and seek funding.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>It’s been a wonderful experience for our DataCorps team to work with the ILRC and I am very excited to see how the New Americans Campaign partners will use our tool to advance their work!</p>]]></content><author><name>Ozzie Liu</name></author><category term="data-science" /><category term="project" /><category term="visualization" /><summary type="html"><![CDATA[Pro bono project with the New Americans Campaign to map and visualize demographics of immigrant populations]]></summary></entry><entry><title type="html">Redirecting github.io Page to My Own Web Host With CNAME</title><link href="https://ozzieliu.com/2016/08/09/redirecting-github-io-website-with-cname/" rel="alternate" type="text/html" title="Redirecting github.io Page to My Own Web Host With CNAME" /><published>2016-08-09T22:00:00-07:00</published><updated>2016-08-09T22:00:00-07:00</updated><id>https://ozzieliu.com/2016/08/09/redirecting-github-io-website-with-cname</id><content type="html" xml:base="https://ozzieliu.com/2016/08/09/redirecting-github-io-website-with-cname/"><![CDATA[<p>GitHub Pages is very easy to setup to host a webpage, but I happen to already
+have my own domain name and webhost that I want to keep using. I don’t want to
+manage 2 different sites right now. Here’s what I did to redirect traffic going
+to my Github.io page [<strong>ozzieliu.github.io</strong>] to my primary site [<strong>ozzieliu.com</strong>]?
+<!--more--></p>
+
+<p>This may seem trivial, but it always takes me a long time to find the solution
+to this question online. So I’m writing a quick post to remind myself.</p>
+
+<h1 id="tldr">TL;DR</h1>
+
+<p>Turns out the solution is quite simple. I want to create a <strong>CNAME file</strong> in the
+root of my github.io repository and simply type my <strong>website’s address</strong> in the file.</p>
+
+<h1 id="step-by-step">Step by Step</h1>
+
+<p>But if you need a graphical step by step, I got you covered too. I’ll show you 2
+ways: Through the Github webpage, and pushing from your computer.</p>
+
+<h2 id="through-the-github-webpage">Through the GitHub webpage</h2>
+
+<ol>
+  <li>
+    <p>First, navigate to your github.io repository and make sure you’re signed in.
+If you don’t have one yet, you can follow the directions on <a href="https://pages.github.com/" target="_blank">https://pages.github.com/</a></p>
+
+    <p><img src="/assets/img/cname-github.png" alt="github.io" />
+<em>Here’s my github page with the file already created</em></p>
+  </li>
+  <li>Click <strong>Create new file</strong> right above your list of files.</li>
+  <li>
+    <p>Name your file CNAME and in the body, and enter the URL of your primary website
+here. In my case, here’s what it looks like:</p>
+
+    <p><img src="/assets/img/cname-file.png" alt="new file" />
+<em>Here’s my CNAME file. Make sure you put your own website!</em></p>
+  </li>
+  <li>
+    <p>Scroll down to the bottom and type a title for this change. Optionally, you
+can enter a decription for this change. But make sure select <em>Commit directly
+to the master branch</em> and click <strong>Commit changes</strong>.</p>
+
+    <p><img src="/assets/img/cname-commit.png" alt="commit" />
+<em>Don’t forget to commit your changes</em></p>
+  </li>
+</ol>
+
+<h2 id="pushing-cname-file-from-your-computer">Pushing CNAME file from your computer</h2>
+
+<p>Maybe you want to create the CNAME file locally and then push it to your repo to
+keep everything synced up. This is pretty easy too. I’m using terminal on a Mac.
+But you can easily adapt it on a Windows or Unix machine.</p>
+
+<ol>
+  <li>From a terminal in your website’s local directory, I enter <code class="language-plaintext highlighter-rouge">nano CNAME</code> which
+opens up nano text editor.</li>
+  <li>I type my website’s URL: <code class="language-plaintext highlighter-rouge">ozzieliu.com</code> and save the file.
+<img src="/assets/img/cname-nano.png" alt="nano" />
+<em>Creating the CNAME file in nano editor</em></li>
+  <li>
+    <p>Then I just push it to Github. (Assuming your remotes are set properly or you’ve
+cloned the repo already)</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git add <span class="nt">--all</span>
+git commit <span class="nt">-m</span> <span class="s2">"Initial commit"</span>
+git push <span class="nt">-u</span> origin master
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h1 id="dns-magic">DNS Magic</h1>
+
+<p>That’s it really. But it may take a few hours before the DNS magic takes effect
+and browsing to your github.io page automatically redirects you to your website.</p>
+
+<p>Let me know if you have any questions.</p>]]></content><author><name>Ozzie Liu</name></author><category term="github" /><category term="website" /><summary type="html"><![CDATA[GitHub Pages is very easy to setup to host a webpage, but I happen to already have my own domain name and webhost that I want to keep using. I don’t want to manage 2 different sites right now. Here’s what I did to redirect traffic going to my Github.io page [ozzieliu.github.io] to my primary site [ozzieliu.com]?]]></summary></entry><entry><title type="html">Scraping 3rd-Party Ticket Prices Using Stubhub’s API</title><link href="https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/" rel="alternate" type="text/html" title="Scraping 3rd-Party Ticket Prices Using Stubhub’s API" /><published>2016-06-21T22:00:00-07:00</published><updated>2016-06-21T22:00:00-07:00</updated><id>https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api</id><content type="html" xml:base="https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/"><![CDATA[<p>I have a colleague working in entertainment that needed to gather ticket
+prices on 3rd party sales to get a reading on the popularity and pricing of
+events. Currently, the colleague’s company pays a large sum to a contractor to
+scrape this data daily. We wanted to see if this was possible and easy to do
+using the StubHub API.</p>
+
+<!--more-->
+
+<div style="background-color: #f2ffcc">
+<p><strong>Update 3/5/2017</strong>: I'm glad my blog post has been helpful for a lot of users who
+are interested in getting started with getting data from StubHub's API using
+Python. But since the blog post last June, there's been a lot of changes and I
+wanted to update my post with the latest details.</p>
+
+<p>First, Stubhub had deprecated the Inventory Search API with a newer version, so
+the new <a href="https://gist.github.com/ozzieliu/9fbbc83b354c568709dc4e6a30fea54f">code</a>
+is updated to reflect that.</p>
+
+<p>If you're having trouble subscribing to InventorySearchAPI-v2, see the last
+section on this post to manually subscribe to it.</p></div>
+
+<h1 id="initial-problem">Initial Problem</h1>
+
+<p>The output product from the contractor’s tool is a simple flat file with event,
+venue information, and all the tickets currently listed for sale with seat
+information, quantity, and prices.</p>
+
+<p>This sounds pretty straight forward and I should be able to use StubHub’s API
+to gather this information. So I start by doing some homework.</p>
+
+<p>You can find my full code on <a href="https://gist.github.com/ozzieliu/9fbbc83b354c568709dc4e6a30fea54f" target="_blank">GitHub</a></p>
+
+<h1 id="getting-started-with-stubhubs-api">Getting Started with StubHub’s API</h1>
+
+<p>StubHub has provided a robust set of <a href="https://developer.stubhub.com/store/" target="_blank">API</a>
+to access its site with pretty thorough <a href="https://developer.stubhub.com/store/apis/docs" target="_blank">documentation</a>,
+including a <a href="https://developer.stubhub.com/store/site/pages/guides.jag?type=gettingstarted" target="_blank">Getting Started Guide</a> to sign up for a StubHub account and request for API keys.</p>
+
+<p>So I spent a few hours reading up on the developer interface to create a
+proof of concept for my colleague.</p>
+
+<h1 id="step-1---obtaining-stubhub-user-access-token">Step 1 - Obtaining StubHub User Access Token</h1>
+
+<p>First step to use the API is to request an Authorization Token that my Python
+app will use. StubHub has some instructions using a REST client, but it’s a
+little different with Python.</p>
+
+<p>Requesting an Anthorization Token will require us to encrypt our Consumer Key
+and Consumer Secret. First I enter my StubHub user account and my API info:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">requests</span>
+<span class="kn">import</span> <span class="n">base64</span>
+
+<span class="c1">## Enter user's API key, secret, and Stubhub login
+</span><span class="n">app_token</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter app token: </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">consumer_key</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter consumer key: </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">consumer_secret</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter consumer secret: </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">stubhub_username</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter Stubhub username (email): </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">stubhub_password</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter Stubhub password: </span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Then I concat the key and secret with the colon as per the instructions, and
+create the <strong>basic authorization token</strong> by encrpyting it in base64.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">combo</span> <span class="o">=</span> <span class="n">consumer_key</span> <span class="o">+</span> <span class="sh">'</span><span class="s">:</span><span class="sh">'</span> <span class="o">+</span> <span class="n">consumer_secret</span>
+<span class="n">basic_authorization_token</span> <span class="o">=</span> <span class="n">base64</span><span class="p">.</span><span class="nf">b64encode</span><span class="p">(</span><span class="n">combo</span><span class="p">.</span><span class="nf">encode</span><span class="p">(</span><span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">))</span>
+</code></pre></div></div>
+
+<p>Now I create a <strong>post</strong> request with the appropriate headers and use <code class="language-plaintext highlighter-rouge">requests</code>
+to talk to StubHub. I store my response in <code class="language-plaintext highlighter-rouge">token_response</code>. And I retrieve 2
+fields in particular: The <code class="language-plaintext highlighter-rouge">access_token</code> is what I’m after, and my <code class="language-plaintext highlighter-rouge">user_GUID</code>
+will be handy for some API calls.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">https://api.stubhub.com/login</span><span class="sh">'</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="sh">'</span><span class="s">Content-Type</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">application/x-www-form-urlencoded</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">Authorization</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">Basic </span><span class="sh">'</span><span class="o">+</span><span class="n">basic_authorization_token</span><span class="p">,}</span>
+<span class="n">body</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="sh">'</span><span class="s">grant_type</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">password</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">username</span><span class="sh">'</span><span class="p">:</span><span class="n">stubhub_username</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">password</span><span class="sh">'</span><span class="p">:</span><span class="n">stubhub_password</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">scope</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">PRODUCTION</span><span class="sh">'</span><span class="p">}</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body</span><span class="p">)</span>
+<span class="k">print</span> <span class="n">r</span>
+<span class="k">print</span> <span class="n">r</span><span class="p">.</span><span class="n">text</span>
+
+<span class="n">token_respoonse</span> <span class="o">=</span> <span class="n">r</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+<span class="n">access_token</span> <span class="o">=</span> <span class="n">token_respoonse</span><span class="p">[</span><span class="sh">'</span><span class="s">access_token</span><span class="sh">'</span><span class="p">]</span>
+<span class="n">user_GUID</span> <span class="o">=</span> <span class="n">r</span><span class="p">.</span><span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">X-StubHub-User-GUID</span><span class="sh">'</span><span class="p">]</span>
+</code></pre></div></div>
+
+<h1 id="step-2---searching-inventory-of-an-event">Step 2 - Searching Inventory of an Event</h1>
+
+<p>To find the ticket inventory of an event, we’ll use the <a href="https://developer.stubhub.com/store/site/pages/doc-viewer.jag?category=Search&amp;api=InventorySearchAPI&amp;endpoint=searchinventory&amp;version=v1" target="_blank">InventorySearch API</a>. Of course we’ll need a specific Event ID.</p>
+
+<p>There are 2 ways to get this. Let’s say my app is to track the prices of
+<a href="http://www.hamiltonbroadway.com/" target="_blank">Hamilton</a> tickets. On the event’s StubHub
+page, there’s a unique 7 digit in the URL that’s the Event ID. Just copy that
+number:</p>
+
+<p><img src="/assets/img/stubhub-eventid.png" alt="eventid" /></p>
+
+<p>The second way involves using the <a href="https://developer.stubhub.com/store/site/pages/doc-viewer.jag?category=Search&amp;api=InventorySearchAPIv2&amp;endpoint=searchListing&amp;version=v2" target="_blank">EventSearchAPI - v2</a> much like searching for an event on the
+website. I leave this to the reader to explore.</p>
+
+<p>With the Event ID, now it’s just a matter of making a <strong>get</strong> request with the
+proper headers:</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inventory_url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">https://api.stubhub.com/search/inventory/v2</span><span class="sh">'</span>
+<span class="n">eventid</span> <span class="o">=</span> <span class="sh">'</span><span class="s">9670859</span><span class="sh">'</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">eventid</span><span class="sh">'</span><span class="p">:</span><span class="n">eventid</span><span class="p">,</span> <span class="sh">'</span><span class="s">rows</span><span class="sh">'</span><span class="p">:</span><span class="mi">200</span><span class="p">}</span>
+<span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">Authorization</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Bearer </span><span class="sh">'</span> <span class="o">+</span> <span class="n">access_token</span>
+<span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">Accept</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="sh">'</span><span class="s">application/json</span><span class="sh">'</span>
+<span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">Accept-Encoding</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="sh">'</span><span class="s">application/json</span><span class="sh">'</span>
+
+<span class="n">inventory</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">inventory_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>One thing to note, that this API defaults to return 100 rows. If we wany more,
+I can add <code class="language-plaintext highlighter-rouge">rows</code> as a parameter. See the API documentation for more details.
+<code class="language-plaintext highlighter-rouge">inventory</code> is my JSON results. I’ll convert it to a dictionary with</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inv</span> <span class="o">=</span> <span class="n">inventory</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p>In particular, I want to see the ticket listing, so I’ll call the <code class="language-plaintext highlighter-rouge">listing</code> key:</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">pprint</span>
+<span class="n">pprint</span><span class="p">.</span><span class="nf">pprint</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="sh">'</span><span class="s">listing</span><span class="sh">'</span><span class="p">])</span>
+
+<span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">currentPrice</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">:</span> <span class="mf">663.3</span><span class="p">,</span> <span class="sa">u</span><span class="sh">'</span><span class="s">currency</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">},</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">deliveryMethodList</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">deliveryTypeList</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">dirtyTicketInd</span><span class="sh">'</span><span class="p">:</span> <span class="bp">False</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">listingId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1207961705</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">listingPrice</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">:</span> <span class="mf">560.0</span><span class="p">,</span> <span class="sa">u</span><span class="sh">'</span><span class="s">currency</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">},</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">quantity</span><span class="sh">'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">row</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">G</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">seatNumbers</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">9,11</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sectionId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">659009</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sectionName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Mezzanine Rear Sides</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sellerOwnInd</span><span class="sh">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sellerSectionName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Mezzanine Rear Sides</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">splitOption</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">0</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">splitVector</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">ticketSplit</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">2</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">zoneId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">105098</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">zoneName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Mezzanine Rear</span><span class="sh">'</span><span class="p">},</span>
+  <span class="bp">...</span>
+</code></pre></div></div>
+
+<p>Now I want to convert the dictionary to a Pandas DataFrame. And since <code class="language-plaintext highlighter-rouge">currentPrice</code> column is a nested dictionary with ticket price and currency,
+I extract just the USD amount as a new column in my dataframe:</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+<span class="n">listing_df</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nc">DataFrame</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="sh">'</span><span class="s">listing</span><span class="sh">'</span><span class="p">])</span>
+<span class="n">listing_df</span><span class="p">[</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">listing_df</span><span class="p">.</span><span class="nf">apply</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="sh">'</span><span class="s">currentPrice</span><span class="sh">'</span><span class="p">][</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">listing_df</span><span class="p">.</span><span class="nf">to_csv</span><span class="p">(</span><span class="sh">'</span><span class="s">tickets_listing.csv</span><span class="sh">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Here’s what the CSV file looks like now:</p>
+
+<p><img src="/assets/img/stubhub-csv.png" alt="csv" /></p>
+
+<h1 id="step-3---adding-event-and-venue-info">Step 3 - Adding Event and Venue Info</h1>
+
+<p>I have the ticket information, but what if I want to know some more details
+about the venue?</p>
+
+<p>In that case, I use StubHub’s <a href="https://developer.stubhub.com/store/site/pages/doc-viewer.jag?category=Search&amp;api=EventSearchAPIv2&amp;endpoint=searchforeventsv2&amp;version=v2" target="_blank">EventSearchAPI</a> to get the details.</p>
+
+<p>I already have the eventID, so I just add it to the new URL, and take a peek at
+the response in dict form:</p>
+
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">info_url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">https://api.stubhub.com/catalog/events/v2/</span><span class="sh">'</span> <span class="o">+</span> <span class="n">eventid</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">info_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">.</span><span class="nf">pprint</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="nf">json</span><span class="p">())</span>
+
+<span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">ancestors</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">categories</span><span class="sh">'</span><span class="p">:</span> <span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">174</span><span class="p">},</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">700188</span><span class="p">}],</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">groupings</span><span class="sh">'</span><span class="p">:</span> <span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1500226</span><span class="p">}],</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">performers</span><span class="sh">'</span><span class="p">:</span> <span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1500227</span><span class="p">}]},</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">bobId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">categories</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">primaryCategory</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">700188</span><span class="p">,</span>
+                                      <span class="sa">u</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Musicals Tickets</span><span class="sh">'</span><span class="p">}},</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">currencyCode</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton New York Tickets</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">eventDateLocal</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">2016-10-22T20:00:00-04:00</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">eventDateUTC</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">2016-10-23T00:00:00+0000</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">eventMeta</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">keywords</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton Richard Rodgers Theatre, Hamilton New York, Hamilton New York 10/22 0800 PM, Hamilton New York 10/22, Hamilton Richard Rodgers Theatre 10/22, buy, sell, tickets, ticket</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">locale</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">en_US</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">primaryAct</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton New York</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">primaryName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton New York</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">secondaryName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">seoDescription</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton 08:00 PM</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">seoTitle</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton Richard Rodgers Theatre New York Tickets - 2016-10-22</span><span class="sh">'</span><span class="p">},</span>
+ <span class="p">...</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Lots of relevant info here, and it’s just a matter of extracting what I need
+from the dict. Then I can add it to my DataFrame before exporting the final
+result to CSV.</p>
+
+<h1 id="conclusion">Conclusion</h1>
+
+<p>After doing some more data cleaning to match the report’s format, I sent it over
+to my colleague. In a few hours, I was able to show that I can use StubHub’s API
+to gather the ticket data required. But there were some limitations:</p>
+
+<p>My friend needed this data for about 1,200 events everyday. With StubHub’s free
+tier, I am limited to 10 requests per minute. If each event took 2 API calls,
+then this report would take 4 hours to generate everyday on the free tier. I’m
+sure there’s a way to pay StubHub for a higher tier access.</p>
+
+<p>For now, I’ve proved that the report is possible with some API calls. And he’ll
+exploring some next steps with his team.</p>
+
+<h1 id="update---subscribing-to-stubhubs-inventory-search-api---v2">Update - Subscribing to Stubhub’s Inventory Search API - v2</h1>
+
+<p>Around December or January, Stubhub had deprecated version 1 of their Inventory
+Search API in favor of version 2, but a lot of people including me, had some
+difficulty subscribing to the API. Looks like by subscribing to “All API”, it
+doesn’t include v2 yet. And clicking on InventorySearchAPI-v2 didn’t go anywhere.</p>
+
+<p><img src="/assets/img/stubhub-api.png" alt="csv" /></p>
+
+<p>BIT I found a workaround by selecting InventorySearchAPI and then manually
+changing the URL from “v1” to “v2”.</p>
+
+<p><img src="/assets/img/stubhub-v2.png" alt="csv" /></p>
+
+<p>And then subscribe it to your application! You can also just use this link:
+<a href="https://developer.stubhub.com/store/apis/info?name=InventorySearchAPI&amp;version=v2&amp;provider=runiu&amp;category=Search&amp;api=InventorySearchAPI" target="_blank">https://developer.stubhub.com/store/apis/info?name=InventorySearchAPI&amp;version=v2&amp;provider=runiu&amp;category=Search&amp;api=InventorySearchAPI</a></p>]]></content><author><name>Ozzie Liu</name></author><category term="api" /><category term="projects" /><category term="python" /><summary type="html"><![CDATA[I have a colleague working in entertainment that needed to gather ticket prices on 3rd party sales to get a reading on the popularity and pricing of events. Currently, the colleague’s company pays a large sum to a contractor to scrape this data daily. We wanted to see if this was possible and easy to do using the StubHub API.]]></summary></entry><entry><title type="html">Writing Liquid Template in Markdown Code Blocks with Jekyll</title><link href="https://ozzieliu.com/2016/04/26/writing-liquid-template-in-markdown-with-jekyll/" rel="alternate" type="text/html" title="Writing Liquid Template in Markdown Code Blocks with Jekyll" /><published>2016-04-26T21:00:00-07:00</published><updated>2016-04-26T21:00:00-07:00</updated><id>https://ozzieliu.com/2016/04/26/writing-liquid-template-in-markdown-with-jekyll</id><content type="html" xml:base="https://ozzieliu.com/2016/04/26/writing-liquid-template-in-markdown-with-jekyll/"><![CDATA[<p>When I was writing another blog post on listing blog posts by tags in
+Jekyll,
+I came across a curious problem when I try to write liquid
+template code in my markdown file. Evidently, when Jekyll compiles the static
+web files, it tries to process all the double curly brackets like <code class="language-plaintext highlighter-rouge">{{</code>
+and <code class="language-plaintext highlighter-rouge">{%</code>, which of course leads to errors.</p>
+
+<!--more-->
+
+<p>Apparently this is not a bug, but just a <a href="https://github.com/jekyll/jekyll/issues/814" target="_blank">caveat of using a templating language with markdown</a>. Well
+there are a few workarounds, here’s what I ended up doing.</p>
+
+<p><img src="/assets/img/liquid-inception-top.gif" alt="inception" />
+<em>Inception of raw liquid templating in liquid templating with markdown</em></p>
+
+<h1 id="workaround-1-using-liquids-raw-tag">Workaround 1: Using Liquid’s Raw Tag</h1>
+
+<p>One option is to use Liquid’s <a href="https://github.com/Shopify/liquid/wiki/liquid-for-designers#raw" target="_blank"><code class="language-plaintext highlighter-rouge">{% raw %}</code>  tag</a>.
+<code class="language-plaintext highlighter-rouge">Raw</code> temporarily disables tag processing until the <code class="language-plaintext highlighter-rouge">{% endraw %}</code>.
+The markdown code would then be something like this:</p>
+
+<p><img src="/assets/img/liquid-code.png" alt="method1" />
+<em>You won’t believe how confused Jekyll was when I try to write 2 <code class="language-plaintext highlighter-rouge">{% raw %}</code> one after another in a markdown codeblock. So I resorted to just taking a screenshot…</em></p>
+
+<p>to render this beautifully:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;ul&gt;</span>
+{% for tag in site.tags %}
+  {% assign name = tag | first %}
+  {% assign posts = tag | last %}
+  <span class="nt">&lt;li&gt;</span>{{ name | camelize | replace: "-", " " }} has {{posts | size}} posts<span class="nt">&lt;/li&gt;</span>
+{% endfor %}
+<span class="nt">&lt;/ul&gt;</span>
+</code></pre></div></div>
+
+<h1 id="workaround-2-using-jekyll-variables-for-left-curly-braces">Workaround 2: Using Jekyll Variables for Left Curly Braces</h1>
+
+<p>A second workaround is to use Jekyll’s site or page variables to output the left
+curly braces <code class="language-plaintext highlighter-rouge">{</code>. I found this idea from <a href="http://nateeagle.com/2011/08/31/how-to-output-curly-brackets-in-jekyll/" target="_blank">Nate Eagle’s blog post</a>
+and it breaks up the left side of Liquid tags <code class="language-plaintext highlighter-rouge">{%</code> and
+outputs <code class="language-plaintext highlighter-rouge">{{</code> so that Jekyll does not process it.</p>
+
+<p>In the YAML frontmatter of the post, you can create a variable <code class="language-plaintext highlighter-rouge">lcb</code> with the left
+curly brace as a string, like so:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s2">"</span><span class="s">post"</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Writing</span><span class="nv"> </span><span class="s">Liquid</span><span class="nv"> </span><span class="s">Template</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Markdown</span><span class="nv"> </span><span class="s">Code</span><span class="nv"> </span><span class="s">Blocks</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">Jekyll"</span>
+<span class="na">date</span><span class="pi">:</span> <span class="s2">"</span><span class="s">2016-04-26</span><span class="nv"> </span><span class="s">21:00"</span>
+<span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">jekyll</span><span class="pi">,</span> <span class="nv">website</span><span class="pi">,</span> <span class="nv">liquid</span><span class="pi">]</span>
+<span class="na">lcb</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{"</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<p>Then in the markdown blockcode, you can use <code class="language-plaintext highlighter-rouge">{{ page.lcb }}</code></p>
+
+<p><img src="/assets/img/liquid-code2.png" alt="2" /></p>
+
+<p>which renders in HTML nicely like this:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;ul&gt;</span>
+{% for tag in site.tags %}
+  {% assign name = tag | first %}
+  {% assign posts = tag | last %}
+  <span class="nt">&lt;li&gt;</span>{{ name | camelize | replace: "-", " " }}
+      has {{posts | size}} posts<span class="nt">&lt;/li&gt;</span>
+{% endfor %}
+<span class="nt">&lt;/ul&gt;</span>
+</code></pre></div></div>
+
+<p>Once the left curly braces are separated, the rest of the line won’t be processed
+as Liquid template anymore.</p>
+
+<p>You could also create a <strong>site variable</strong> by adding the <code class="language-plaintext highlighter-rouge">lcb: "{"</code> in your
+<code class="language-plaintext highlighter-rouge">_config.yml</code>. Then just reference <code class="language-plaintext highlighter-rouge">{{site.lcb}}</code> instead.</p>
+
+<p>I know there are a few other workarounds to escape the left curly braces, but
+these are the 2 methods I found the most useful to me. If you came across a
+better solution though, pelase let me know!</p>]]></content><author><name>Ozzie Liu</name></author><category term="jekyll" /><category term="website" /><category term="liquid" /><summary type="html"><![CDATA[When I was writing another blog post on listing blog posts by tags in Jekyll, I came across a curious problem when I try to write liquid template code in my markdown file. Evidently, when Jekyll compiles the static web files, it tries to process all the double curly brackets like {{ and {%, which of course leads to errors.]]></summary></entry><entry><title type="html">Tracing American Culture and Language Through NYT Crossword Puzzles</title><link href="https://ozzieliu.com/2016/04/06/american-culture-and-language-through-nyt-crosswords/" rel="alternate" type="text/html" title="Tracing American Culture and Language Through NYT Crossword Puzzles" /><published>2016-04-06T23:00:00-07:00</published><updated>2016-04-06T23:00:00-07:00</updated><id>https://ozzieliu.com/2016/04/06/american-culture-and-language-through-nyt-crosswords</id><content type="html" xml:base="https://ozzieliu.com/2016/04/06/american-culture-and-language-through-nyt-crosswords/"><![CDATA[<script type="text/javascript" src="/assets/xw/d3.js"></script>
+
+<script src="/assets/xw/nv.d3.min.js"></script>
+
+<link href="/assets/xw/nv.d3.css" rel="stylesheet" />
+
+<style>
+  .chart svg {
+    height: 400px
+    }
+
+</style>
+
+<p>Project 4 at Metis is focused around unsupervised machine learning and
+Natural Language Processing. But we also incorporate MongoDB for data storage,
+Flask as a Python based web framework, and visualization with D3.</p>
+
+<p>I love crossword puzzles and have been doing them for many years. Can I combine
+crossword puzzles with data science?!</p>
+
+<!--more-->
+
+<h1 id="contents">Contents</h1>
+
+<ul>
+  <li><a href="#background">Background</a></li>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#stack">Data Science Stack</a></li>
+  <li><a href="#eda">Exploratory Data Analysis</a></li>
+  <li><a href="#ml">Machine Learning</a></li>
+  <li><a href="#challenges">Considerations and Challenges</a></li>
+  <li><a href="#vis">Visualizations</a>
+    <ul>
+      <li><a href="#uber">Uber</a></li>
+      <li><a href="#euro">Euro</a></li>
+      <li><a href="#net">Net</a></li>
+    </ul>
+  </li>
+  <li><a href="#nextsteps">Next Steps</a></li>
+  <li><a href="#conclusion">Last Word</a></li>
+</ul>
+
+<p><a name="background"></a></p>
+
+<h1 id="background">Background</h1>
+
+<p>So of course, I researched and Googled to see if anything similar has been done, and I came
+across a timely op-ed piece in the New York Times. Professor Charles Kruzman from UNC
+wrote a very interesting article looking at how the
+<a href="http://www.nytimes.com/interactive/2016/02/07/opinion/what-74-years-of-times-crosswords-say-about-the-words-we-use.html">NYT Crossword puzzles say about the words we use</a>.
+That’s it! I can extend on his project by using data science and unsupervised
+machine learning. While Kruzman’s research focused on the foreign language usage,
+I want to perform topic modeling on clues and answers, without manual input.</p>
+
+<p>I was able to obtain about 40 years of NYT crossword puzzles with further research
+on the web. So I parsed the raw data from JSON and stored it locally with MongoDB.
+That’s 14,000+ puzzles with 1.2 million clue-answer pairs.</p>
+
+<p><a name="goal"></a></p>
+
+<h1 id="goal">Goal</h1>
+
+<p>We know that crossword puzzles are <strong>creative and clever</strong>, but most importantly
+they are <strong>current</strong>. Constructors and editors are well aware of what their
+solvers know. In other words, crossword puzzles reflect culture and current
+events. And by looking at them over time, we can see how American society has
+shifted and how the English language has evolved.</p>
+
+<p>My goal is straightforward: Given a word or phrase used as an answer in past
+crossword puzzles, I want to visualize how its usage and meaning has changed over
+time. And in doing so, get an unique view into how American culture and language
+has evolved.</p>
+
+<p><a name="stack"></a></p>
+
+<h1 id="stack">Stack</h1>
+
+<p>The technology stack’s not too complicated. I store data in MongoDB, and use
+Flask to perform my Machine Learning. Then Flask interacts with a Javascript
+front end to serve the D3 visualizations. Here’s a rough diagram:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>User &lt;----&gt; D3, Javascript, HTML
+            Flask
+            Python
+            PyMongo
+Raw Data -&gt; MongoDB
+</code></pre></div></div>
+
+<p><a name="eda"></a></p>
+
+<h1 id="exploratory-data-analysis">Exploratory Data Analysis</h1>
+
+<p>With access to our raw data in place, I can query the database for a specific
+answer and see find all the clues used to describe the answer over time.</p>
+
+<p>For example, here’s a snippet of the answer ELMO:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Answer</th>
+      <th>Clue</th>
+      <th>Date</th>
+      <th>Day of Week</th>
+      <th>Editor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ELMO</td>
+      <td>Patron saint of sailors</td>
+      <td>10/30/2008</td>
+      <td>4</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Sailor’s saint</td>
+      <td>1/15/2009</td>
+      <td>4</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Googly-eyed Muppet</td>
+      <td>4/20/2009</td>
+      <td>1</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Red-haired PBS star</td>
+      <td>10/4/2009</td>
+      <td>7</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Muppet with a goldfish named Dorothy</td>
+      <td>12/13/2009</td>
+      <td>7</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Must-have toy of 1996</td>
+      <td>12/26/2009</td>
+      <td>6</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Citizen of Sesame Street</td>
+      <td>3/7/2010</td>
+      <td>7</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Adm. Zumwalt, chief of naval operations during…</td>
+      <td>7/7/2010</td>
+      <td>3</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Tickle Me ___</td>
+      <td>3/28/2011</td>
+      <td>1</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>Patron saint of sailors</td>
+      <td>4/5/2011</td>
+      <td>2</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>ELMO</td>
+      <td>“Tickle Me” doll</td>
+      <td>7/11/2011</td>
+      <td>1</td>
+      <td>Will Shortz</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Date</strong> is informative and <strong>Day of Week</strong> indicate
+the difficulty of the puzzle. In the New York Times, Monday (1) is easiest and
+gets progressively harder throughout the week, with Saturday being the toughest.
+Sunday is usually a bigger puzzle at about a Wednesday-Thursday difficulty.</p>
+
+<p>There’s a good amount of variations in clues here, but they mostly refer to the
+furry red muppet on Sesame Street. In the 80s (not shown), ELMO is mostly used to describe
+St. Elmo, the patron’s saint for sailors or the pollster Elmo Roper. Indeed, Roper only appeared
+once since the 90s. We immediately see the difference of how Elmo is used.</p>
+
+<p><img src="/assets/img/xw-elmo.png" alt="elmo" />
+<em>Notable Elmo’s throughout time: <a href="https://en.wikipedia.org/wiki/Elmo">Muppet</a>
+and <a href="https://en.wikipedia.org/wiki/Erasmus_of_Formia">Patron Saint of Sailors and Abdominal Pain</a></em></p>
+
+<p>Here’s another example that I enjoy with the word EURO:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Answer</th>
+      <th>Clue</th>
+      <th>Date</th>
+      <th>Day of Week</th>
+      <th>Editor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EURO</td>
+      <td>Large kangaroo</td>
+      <td>5/12/1987</td>
+      <td>2</td>
+      <td>Eugene T. Maleska</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Large kangaroo</td>
+      <td>2/19/1988</td>
+      <td>5</td>
+      <td>Eugene T. Maleska</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Kind of bonds or dollars</td>
+      <td>10/19/1989</td>
+      <td>4</td>
+      <td>Eugene T. Maleska</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Wallaroo</td>
+      <td>3/8/1990</td>
+      <td>4</td>
+      <td>Eugene T. Maleska</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Large kangaroo</td>
+      <td>7/17/1990</td>
+      <td>2</td>
+      <td>Eugene T. Maleska</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Replacement for the mark, franc and lira</td>
+      <td>5/14/2012</td>
+      <td>1</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>New circulator of 2002</td>
+      <td>6/16/2012</td>
+      <td>6</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Prefix with zone</td>
+      <td>6/17/2012</td>
+      <td>7</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Replacement for the mark and franc</td>
+      <td>7/16/2012</td>
+      <td>1</td>
+      <td>Will Shortz</td>
+    </tr>
+    <tr>
+      <td>EURO</td>
+      <td>Continental coin</td>
+      <td>10/29/2012</td>
+      <td>1</td>
+      <td>Will Shortz</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Euro used to be described as a large red kangaroo? Boy are times different.
+And we’ll see the rise and fall of meanings later with some cool visulizations.</p>
+
+<p><img src="/assets/img/xw-euro.jpg" alt="euro" />
+<em>Euro: Nickname for a wallaroo, a moderately large macropod, intermediate in
+size between kangaroos and wallabies</em></p>
+
+<p><a name="ml"></a></p>
+
+<h1 id="machine-learning">Machine Learning</h1>
+
+<p>So far I’ve injected my own insight to pick out the clusters of clues used. But
+let’s have machine learning take care of that.</p>
+
+<p>The first thing I do is query my database for a given word to collect all the
+clues used. Then take all the clues and perform bag-of-words to get vectors of each
+tokenized clues. Scikit-Learn’s CountVectorizer is perfect for this. The result
+is a sparse matrix that looks something like this for the word CLAY</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Clue</th>
+      <th>Ali</th>
+      <th>once</th>
+      <th>great</th>
+      <th>compromiser</th>
+      <th>pigeon</th>
+      <th>grass</th>
+      <th>…</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ali, once</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>…</td>
+    </tr>
+    <tr>
+      <td>The Great Compromiser</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>…</td>
+    </tr>
+    <tr>
+      <td>The Great Pacificator</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>…</td>
+    </tr>
+    <tr>
+      <td>Kind of pigeon</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>…</td>
+    </tr>
+    <tr>
+      <td>Grass alternative</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>…</td>
+    </tr>
+    <tr>
+      <td>Soil</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>…</td>
+    </tr>
+    <tr>
+      <td>Notable Whig</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>…</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>We can see that the Great Compromiser and The Great Pacificator similarly
+refers to early American politician <a href="https://en.wikipedia.org/wiki/Henry_Clay">Henry Clay</a> because they share the word
+“Great”, and with k-means clustering by comparing their Euclidean distances,
+the algorithm can do a good job picking similar topics out.</p>
+
+<p>Here’s a snippet of CLAY when trying 5 clusters:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Answer</th>
+      <th>Clue</th>
+      <th>Date</th>
+      <th>DoW</th>
+      <th>Cluster</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CLAY</td>
+      <td>Ali, once</td>
+      <td>4/26/1994</td>
+      <td>2</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>*Trapshooting … Ali … kiln</td>
+      <td>5/23/2002</td>
+      <td>4</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>Ali, before he was Ali</td>
+      <td>11/22/2010</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>The Great Pacificator</td>
+      <td>9/20/1987</td>
+      <td>7</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>The Great Compromiser</td>
+      <td>11/20/1988</td>
+      <td>7</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>The Great Pacificator</td>
+      <td>2/18/1991</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>Potter’s supply</td>
+      <td>12/25/2001</td>
+      <td>2</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>Modeler’s need</td>
+      <td>1/22/2006</td>
+      <td>7</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>CLAY</td>
+      <td>Famous Whig</td>
+      <td>7/4/1978</td>
+      <td>2</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Group 1 and 2 makes sense, but in group 3 how did <em>Famous Whig</em> get related to
+potter’s clay? So now I consider some concerns when it comes to crossword puzzles.</p>
+
+<p><a name="challenges"></a></p>
+
+<h1 id="considerations-and-challenges">Considerations and Challenges</h1>
+
+<p>Crosswords are puzzles and clues are cleverly designed to be tricky - and
+therefore fun when you can figure it out. But this is a challenge for my bag-of-words
+model. Certain clues are phrased in such a way that there’s no immediate
+connection to the answer. For example, here a few of my favorite ones from this
+year:</p>
+
+<ul>
+  <li><em>Drooling from both sides of the mouth</em>: DOUBLEDRIBBLE</li>
+  <li><em>Fly swatter?</em>: BUZZERBEATER</li>
+</ul>
+
+<p>It’s only when you realize that there’s a basketball theme in the puzzle that
+these answers start to make sense. How can I incorporate these nuances in my model?</p>
+
+<p>In addition, clues are sparse, a few words at most. This reduces the number of
+features available to me to measure similarity.</p>
+
+<p>But there are certain rules that I can use to my advantage:</p>
+
+<ul>
+  <li>Puzzles are symmetrical (rotational and at times horizontal)</li>
+  <li>Answers are longer than 3 letters</li>
+  <li>Tenses and plurality match</li>
+  <li>Abbreviations are indicated with periods or <em>abbrv.</em></li>
+  <li>Foreign words are also hinted as such</li>
+  <li>Punctuations have meanings
+    <ul>
+      <li>? Question marks mean wordplay</li>
+      <li>! Exclamation marks indicate it’s a phrase or exclamation</li>
+      <li>” “ Quotes are also for sayings, or the title of book, movie, or work</li>
+      <li>___ Blanks indicates a fill-in-the-blank clue</li>
+    </ul>
+  </li>
+</ul>
+
+<p>In addition, answers come from common sources: geographical names like mountain
+ranges, rivers, and cities can be found in an atlas. References to movies, actors/actresses,
+books, or artists are usually popular enough.</p>
+
+<p>I can’t address all of these challenges, but by creating my own <strong>tokenizer</strong>, I can
+stem words so that I capture all the different tenses and plurality. And by
+keeping capitalized words, I have a rough Named Entity Recognition system to
+relate similar proper nouns. I also keep track of any punctuation that shows up
+so that I can try to cluster similar clues like if wordplay or abbreviations are
+present.</p>
+
+<p><a name="viz"></a></p>
+
+<h1 id="visualization">Visualization</h1>
+
+<p>OK, now that I have beefed up my features, I can run my model and easily go from
+my Python dictionary output to a JSON so that Javascript and D3 can read it. I
+leverage NVD3 here for some great looking out-of-the-box charts.</p>
+
+<p>The charts show how the answer was used in the past 40 years by graphing the
+number of occurrences of the clue cluster per year. Here are some notable
+illustrations:</p>
+
+<p><a name="uber"></a></p>
+
+<h3 id="uber">UBER</h3>
+
+<div id="uber" class="chart">
+  <svg></svg>
+</div>
+
+<script type="text/javascript" src="/assets/xw/crossword.js"></script>
+
+<p>As Professor Kruzman had shown in his NYT op-ed, UBER has gone through some
+changes. In the past 40 years, my algorithm gathered that there are 4 distinct clusters
+of clues used to describe UBER. In the light blue, we see it is consistently
+used as a German word such as <strong>Over, in Berlin</strong>. In the dark orange, as a fill
+in the blank in the German national anthem: <strong>“Deutschland ___ alles”</strong>. Then in
+late 90s, as a <strong>Modern prefix meaning “super”</strong>. In the past few years, and coinciding
+with the decline of UBER as a German word, it’s the <strong>Modern alternative to a taxi</strong>
+as we know it today.</p>
+
+<p><a name="euro"></a></p>
+
+<h3 id="euro">EURO</h3>
+
+<div id="euro" class="chart">
+  <svg></svg>
+</div>
+
+<p>As I mentioned earlier, EURO has an interesting history too. While it’s
+consistently used as a <strong>prefix for European</strong> things like eurodollar or
+eurobonds, before the mid 90s, EURO was sometimes used as a tough clue for a
+<strong>Large kangaroo</strong>. That use disappeared as the Euro currency started gaining
+traction in the nineties. Its use as a <strong>new currency</strong> peaked at 1999 with the
+official adoption of the currency. But then it lost its newness to gradually became
+a <strong>replacement currency</strong>. Perhaps a reminiscence of the franc or Mark.</p>
+
+<p><a name="net"></a></p>
+
+<h3 id="net">NET</h3>
+
+<div id="net" class="chart">
+  <svg></svg>
+</div>
+
+<p>NET continues to be used as a term in <strong>sports</strong> such as fishing, volleyball, or
+tennis, and to a small degree as a bottom line modifier such as net <strong>take-home pay</strong>.
+But we can also trace the rise and importance of the <strong>internet</strong> in the 90s
+just from crossword puzzles.</p>
+
+<h2 id="whats-a-good-k">What’s a good k?</h2>
+
+<p>K is the number of clusters in my k-means algorithms that I want to try to find.
+So far I’ve found k between 3-5 yields the best result, and I haven’t found any
+answers that have more than 6 different meanings over time. But as a next step,
+as I mention below, I want to make it dynamic for anyone to try to see what
+clusters come up if you can vary k.</p>
+
+<p><a name="nextsteps"></a></p>
+
+<h1 id="extensions-and-next-steps">Extensions and Next Steps</h1>
+
+<p>I only had 2 weeks to work on this project, so there are a lot of different things
+I want to eventually try.</p>
+
+<ol>
+  <li>First of all, I want to go beyond k-means to perform my clustering. Even
+though I don’t have a lot of features, I think a Word2Vec model with neural
+network could yield better results. Or LDA or the new HDA.</li>
+  <li>Next, make a fully functional web-app that many people can try by entering
+their own word and see how its usage in crossword puzzles differed over time.
+This should allow for a chosen k number of clusters and generate a graph in
+a reasonable amount of time.</li>
+  <li>Finally, attempt to build off of this exploratory project and generate a
+themed crossword puzzle? I try to do this in my final project at Metis.</li>
+</ol>
+
+<p><a name="conclusion"></a></p>
+
+<h1 id="last-word">Last Word</h1>
+
+<p>This has been a very fun project for me, but look out as I host this project on
+the web for you to try out. Also, I will be putting my code on Github shortly.
+Let me know if you have questions or suggestions!</p>]]></content><author><name>Ozzie Liu</name></author><category term="metis" /><category term="projects" /><category term="data-science" /><category term="crosswords" /><summary type="html"><![CDATA[Project 4 at Metis is focused around unsupervised machine learning and Natural Language Processing. But we also incorporate MongoDB for data storage, Flask as a Python based web framework, and visualization with D3. I love crossword puzzles and have been doing them for many years. Can I combine crossword puzzles with data science?!]]></summary></entry><entry><title type="html">Next Steps After Metis</title><link href="https://ozzieliu.com/2016/04/04/next-steps-after-metis/" rel="alternate" type="text/html" title="Next Steps After Metis" /><published>2016-04-04T09:00:00-07:00</published><updated>2016-04-04T09:00:00-07:00</updated><id>https://ozzieliu.com/2016/04/04/next-steps-after-metis</id><content type="html" xml:base="https://ozzieliu.com/2016/04/04/next-steps-after-metis/"><![CDATA[<p>Wow! So my 12 week at Metis is over. Here’s a recap of the last week at Metis -
+the whirlwind that included my final project, the career day presentation, and
+my next steps after Metis.</p>
+
+<!--more-->
+
+<h1 id="career-day--final-project">Career Day &amp; Final Project</h1>
+
+<p><strong>Career Day</strong> was last Thursday (3/31) and it’s where every Metis student
+presented the projects that we’ve been working toward since Day 1. It’s also a great
+opportunity to present in front of a large group of employers all looking to
+hire data scientists.</p>
+
+<p>I was selected to present first, so the pressure was tremendous. My final
+project was about <strong>generating themed crossword puzzles using machine learning</strong>.
+I use machine learning to find the themes and similar clues from a large corpus
+of crossword puzzle clues, and then some programming elbow grease to generate
+the crossword puzzle.</p>
+
+<p>Up until Tuesday, my project was still pretty discombobulated. I had all my
+separate compnents working, but haven’t been able to tie everything together yet.
+So the days leading up to the career day was pretty hectic. Eventually, I did
+get everything to work, and was even able to have a working live demo
+(with pre-cached puzzles) during my presentation.</p>
+
+<p>Rehearsing and rehashing my presentation over and over again with other students,
+instructors, and our career advisor Jen was extremely helpful. I had to make a
+lot of changes to end up with a clear and cohesive 4 minute presentation.</p>
+
+<p>I’ll be making a blog writeup of the project in the next few days, but here’s a
+sneak peek of the design of my full stack web-app:</p>
+
+<p><img src="/assets/img/xw-stack.jpeg" alt="fullstack" />
+<em>Architecture stack of my crossword puzzle webapp</em></p>
+
+<h1 id="graduation">Graduation</h1>
+
+<p>Friday was graduation, a very low-key ceremony where we recieved our Metis tee
+shirt and a certificate. Then we closed out with a nice dinner with the entire
+cohort. It’s bittersweet night. Sad that we won’t see each other as often, but
+I’m also very excited to see where everyone is heading as data scientists.</p>
+
+<p>Here’s a photo of our class!</p>
+
+<blockquote class="instagram-media" data-instgrm-captioned="" data-instgrm-version="6" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:658px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:8px;"> <div style=" background:#F8F8F8; line-height:0; margin-top:40px; padding:50.0% 0; text-align:center; width:100%;"> <div style=" background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAAGFBMVEUiIiI9PT0eHh4gIB4hIBkcHBwcHBwcHBydr+JQAAAACHRSTlMABA4YHyQsM5jtaMwAAADfSURBVDjL7ZVBEgMhCAQBAf//42xcNbpAqakcM0ftUmFAAIBE81IqBJdS3lS6zs3bIpB9WED3YYXFPmHRfT8sgyrCP1x8uEUxLMzNWElFOYCV6mHWWwMzdPEKHlhLw7NWJqkHc4uIZphavDzA2JPzUDsBZziNae2S6owH8xPmX8G7zzgKEOPUoYHvGz1TBCxMkd3kwNVbU0gKHkx+iZILf77IofhrY1nYFnB/lQPb79drWOyJVa/DAvg9B/rLB4cC+Nqgdz/TvBbBnr6GBReqn/nRmDgaQEej7WhonozjF+Y2I/fZou/qAAAAAElFTkSuQmCC); display:block; height:44px; margin:0 auto -44px; position:relative; top:-22px; width:44px;"></div></div> <p style=" margin:8px 0 0 0; padding:0 4px;"> <a href="https://www.instagram.com/p/BDo9sWEKCir/" style=" color:#000; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none; word-wrap:break-word;" target="_blank">Congrats to this stellar data science bootcamp cohort on a successful Career Day in NYC. Graduation tomorrow!  #thisismetis #congrats #careers #careerday #datascience #nyc</a></p> <p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;">A photo posted by Metis (@thisismetis) on <time style=" font-family:Arial,sans-serif; font-size:14px; line-height:17px;" datetime="2016-04-01T01:59:08+00:00">Mar 31, 2016 at 6:59pm PDT</time></p></div></blockquote>
+<script async="" defer="" src="//platform.instagram.com/en_US/embeds.js"></script>
+
+<h1 id="next-steps">Next Steps</h1>
+
+<p>Well after a relaxing weekend, it’s back to the grind. First up, I had a
+technical interview scheduled with a big search company. It was the Foobar
+challenges that led up to this. I wasn’t very happy about my performance, so
+there’s a lot of room for practice and improvement.</p>
+
+<p>As for next steps, I had this list of tasks and projects that I need to work on
+thought up in my head, but I wanted to jot them down for my personal
+accountability. It’s obvious that I’ll only get busier after Metis, but I’m
+super excited to be learning and working on them:</p>
+
+<h3 id="scaling-up-my-final-project">Scaling Up my Final Project</h3>
+<ul>
+  <li>Update current site of crossword puzzle generators</li>
+  <li>Get project on Heroku</li>
+  <li>Supporting multiple users (beyond Flask)</li>
+  <li>Fix and contribute to bugs in Javascript front-end</li>
+</ul>
+
+<h3 id="updating-blog-and-code">Updating Blog and Code</h3>
+<ul>
+  <li>Get all my projects and code on github and re-organize my repos</li>
+  <li>Post blog updates on all my Metis projects</li>
+  <li>Update blog with some additional functionality</li>
+  <li>Write up of data science projects I’ve worked on outside of Metis</li>
+</ul>
+
+<h3 id="job-application">Job Application</h3>
+<ul>
+  <li>Reach out to employer connections through Metis</li>
+  <li>Apply to 2+ jobs a day</li>
+  <li>Attend meetups and other networking opportunities</li>
+</ul>
+
+<h3 id="brushing-up-and-reviewing-data-science">Brushing Up and Reviewing Data Science</h3>
+<ul>
+  <li>Finish Andrew Ng’s Machine Learning course on Coursera</li>
+  <li>Then go thrugh NLTK Book on NLP</li>
+  <li>And then go through Elements of Statistical Learning</li>
+</ul>
+
+<h3 id="practicing-programming">Practicing Programming</h3>
+<ul>
+  <li>Review and implement data sturctures and algorithms
+    <ul>
+      <li>Maybe even applying them to data science related projects</li>
+    </ul>
+  </li>
+  <li>3 programming challenges everyday
+    <ul>
+      <li>Project Euler</li>
+      <li>CheckIO</li>
+      <li>Leetcode</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="personal-projects">Personal Projects</h3>
+<ul>
+  <li>D&amp;D resume on website</li>
+  <li>Slack bot to cast spells</li>
+  <li>Mapping rats in NYC (splinter and TMNT)</li>
+  <li>Finding haikus in Python (Pyku)</li>
+</ul>
+
+<h3 id="continue-kaggle-competition">Continue Kaggle Competition</h3>
+
+<p>For project 3 at Metis, I worked on a Kaggle competition to classify insurance
+claims. This competition is still open for about 2 week, so I will be working
+to improve my model and my ranking.</p>
+
+<h3 id="consulting-on-the-side">Consulting on the Side</h3>
+
+<p>I may also have a chance to work with an old friend to apply data science for
+his hospitality business. I’ll be discussing the project with the company in the
+next few days, but this would be an excellent opportunity to apply my skills to
+help a real business.</p>]]></content><author><name>Ozzie Liu</name></author><category term="metis" /><category term="data-science" /><summary type="html"><![CDATA[Wow! So my 12 week at Metis is over. Here’s a recap of the last week at Metis - the whirlwind that included my final project, the career day presentation, and my next steps after Metis.]]></summary></entry><entry><title type="html">Thoughts from the Final Week of Metis</title><link href="https://ozzieliu.com/2016/03/29/final-week-thoughts/" rel="alternate" type="text/html" title="Thoughts from the Final Week of Metis" /><published>2016-03-29T22:01:00-07:00</published><updated>2016-03-29T22:01:00-07:00</updated><id>https://ozzieliu.com/2016/03/29/final-week-thoughts</id><content type="html" xml:base="https://ozzieliu.com/2016/03/29/final-week-thoughts/"><![CDATA[<p>So this is the final week of Metis and I’m busy working on the final project
+with crossword puzzles, but I also had some time to reflect of my journey so far.</p>
+
+<p>I’ve put in a lot over these 12 weeks, worked really hard, learned a lot, and
+have some great projects to demonstrate. But at the same time I feel like I
+know less about data science today then when I did coming in.<!--more--> Sounds bad but
+it’s good. Here’s what I mean.</p>
+
+<h1 id="the-more-i-learn-the-less-i-know">The More I Learn, the Less I Know</h1>
+
+<p>I mean that Metis has broaded my horizon of the data science field. There’s an
+expansion in the breadth of what I need to know. You may have seen these venn
+diagram and subway maps of data science skills.</p>
+
+<p><img src="/assets/img/ds-venn.png" alt="venn" />
+<em>The Venn Diagram that show data science as a intersection of some important areas</em></p>
+
+<p><img src="/assets/img/ds-metro.png" alt="metro" />
+<em>Metro map of the skills and tools that a data science will need</em></p>
+
+<p>But what I’ve found is that the venn diagram needs to have more areas, like
+visulization, story telling, and business perspective. The
+subway map needs to have more lines and stations. A data scientist needs to be
+familiar with a lot more than just machine learning or data mining. There’s data
+engineering, visualization, front-end, javascript, database with SQL and
+NoSQL, business application, data structure, algorithms, natural language
+processing, just to name a few.</p>
+
+<p>So just off the top of my head, I’ve identified these areas:</p>
+
+<ul>
+  <li>Programming
+    <ul>
+      <li>Python</li>
+      <li>Data structure</li>
+      <li>Algorithms</li>
+      <li>SQL, NoSQL</li>
+      <li>Hadoop: Hive, Pig, Spark, Scala</li>
+    </ul>
+  </li>
+  <li>Machine Learning
+    <ul>
+      <li>Supervised</li>
+      <li>Unsupervised</li>
+      <li>Streaming</li>
+    </ul>
+  </li>
+  <li>Data Engineering
+    <ul>
+      <li>Ingestion</li>
+      <li>Wrangling</li>
+      <li>ETL</li>
+      <li>Storage</li>
+      <li>Security</li>
+    </ul>
+  </li>
+  <li>Statistics
+    <ul>
+      <li>Designing experiments</li>
+      <li>Measuring effectiveness</li>
+    </ul>
+  </li>
+  <li>Visualization and story telling
+    <ul>
+      <li>Presentation and communication</li>
+      <li>Web app (Javascript, MEAN, D3)</li>
+    </ul>
+  </li>
+  <li>Business perspective</li>
+</ul>
+
+<p>There’s so much more I need to master!</p>
+
+<h1 id="thoughts">Thoughts</h1>
+
+<p>But to me, this means a few things:</p>
+
+<ul>
+  <li>
+    <p><strong>I’m humbled</strong>: When I started Metis, I thought knowing some machine learning,
+big data, some math and statistics and programming would be enough. And I was
+humbled. I had a lot more to learn.</p>
+  </li>
+  <li>
+    <p><strong>I’m challenged</strong>: None of these areas are trivial. But I love learning and I
+love being challenged. I really enjoy figuring out and implementing new things.
+So even though 12 weeks is not nearly enough to understand everything, I will
+soon have the opportunity to digest everything at my own pace.</p>
+  </li>
+  <li>
+    <p><strong>I’m excited</strong>: This is <strong>very exciting!</strong> I’m really passionate about data
+science. And I want to be able to pick up these new skills to solve problems.</p>
+  </li>
+  <li>
+    <p><strong>I can be part of a growing field</strong>: I still believe that data science will
+continue to grow. And I’m joining it at a very exciting time! There’s a lot of
+opportunities to use data for business, but also to contribute to open source
+tools!</p>
+  </li>
+</ul>
+
+<h1 id="where-do-i-stand-now">Where do I stand now?</h1>
+
+<p>After 12 weeks at Metis, I know I’m much stronger in programming. I understand
+and can utilize data structure and algorithms effectively, especially when it
+comes to large scalable data sets. I also learn how to deploy a full stack
+project in data science from database to front-end web app. And I learned the
+chops in visualizzation and presentation.</p>
+
+<p>In the next few days, I’d like to put together a chart to visualize and
+quantify my skillsets.</p>]]></content><author><name>Ozzie Liu</name></author><category term="metis" /><category term="data-science" /><category term="thoughts" /><summary type="html"><![CDATA[So this is the final week of Metis and I’m busy working on the final project with crossword puzzles, but I also had some time to reflect of my journey so far. I’ve put in a lot over these 12 weeks, worked really hard, learned a lot, and have some great projects to demonstrate. But at the same time I feel like I know less about data science today then when I did coming in.]]></summary></entry></feed>
