@@ -18,14 +18,14 @@
 " property="og:description">
   
   
-    <meta content="/2016/01/31/roger-ebertron/" property="og:url">
+    <meta content="https://ozzieliu.com/2016/01/31/roger-ebertron/" property="og:url">
   
   
-    <meta content="2016-01-31T09:00:00-05:00" property="article:published_time">
-    <meta content="/about/" property="article:author">
+    <meta content="2016-01-31T09:00:00-08:00" property="article:published_time">
+    <meta content="https://ozzieliu.com/about/" property="article:author">
   
   
-    <meta content="/assets/img/ebertron-theater.png" property="og:image">
+    <meta content="https://ozzieliu.com/assets/img/ebertron-theater.jpg" property="og:image">
   
   
     
@@ -49,14 +49,14 @@
     <meta name="twitter:title" content="The "Roger-Ebertron": Modeling Roger Ebert's Movie Ratings">
   
   
-    <meta name="twitter:url" content="/2016/01/31/roger-ebertron/">
+    <meta name="twitter:url" content="https://ozzieliu.com/2016/01/31/roger-ebertron/">
   
   
     <meta name="twitter:description" content="Journey to Data Science
 ">
   
   
-    <meta name="twitter:image:src" content="/assets/img/ebertron-theater.png">
+    <meta name="twitter:image:src" content="https://ozzieliu.com/assets/img/ebertron-theater.jpg">
   
 
 	<meta name="description" content="">
@@ -128,7 +128,7 @@
     </section> <!-- End Section Contact -->
     <div class="copyright">
       <p>version 2.0 (emerald city)<br>
-      2022 &copy; Ozzie Liu</p>
+      2026 &copy; Ozzie Liu</p>
     </div>
   </footer> <!-- End Footer -->
 </aside> <!-- End Sidebar -->
@@ -137,7 +137,7 @@
   <div class="page-content">
     
     <div class="page-cover-image">
-      <img class="page-image" src=/assets/img/ebertron-theater.png alt="The "Roger-Ebertron": Modeling Roger Ebert's Movie Ratings">
+      <img class="page-image" src=/assets/img/ebertron-theater.jpg alt="The "Roger-Ebertron": Modeling Roger Ebert's Movie Ratings">
     </div> <!-- End Page Cover Image -->
     
     <div class="wrap-content">
@@ -365,10 +365,10 @@ we should use cross-validation to see if our model’s result is consistent.</p>
 
 <p>So here I use Scikit Learn’s cross validation and linear regression package.</p>
 
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">regr</span> <span class="o">=</span> <span class="n">linear_model</span><span class="o">.</span><span class="n">LinearRegression</span><span class="p">()</span>
-<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">regr</span><span class="p">,</span> <span class="n">X_2</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">regr</span> <span class="o">=</span> <span class="n">linear_model</span><span class="p">.</span><span class="nc">LinearRegression</span><span class="p">()</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="nf">cross_val_score</span><span class="p">(</span><span class="n">regr</span><span class="p">,</span> <span class="n">X_2</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span>
 <span class="k">print</span> <span class="n">scores</span>
-<span class="k">print</span> <span class="n">scores</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="k">print</span> <span class="n">scores</span><span class="p">.</span><span class="nf">mean</span><span class="p">()</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="p">[</span> <span class="mf">0.45167339</span>  <span class="mf">0.46498555</span>  <span class="mf">0.50503508</span>  <span class="mf">0.43065667</span>  <span class="mf">0.47263781</span><span class="p">]</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="mf">0.464997701221</span>
 </code></pre></div></div>
@@ -399,10 +399,10 @@ a good sign.</p>
 look at Star Wars: Episode VII - The Force Awakens and Dirty Grandpa by finding
 their current ratings on various sites, and transform their genre to boolean.</p>
 
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">starwars</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">93</span><span class="p">,</span> <span class="mf">8.4</span><span class="p">,</span> <span class="mf">9.2</span><span class="p">,</span><span class="mf">9.0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
-<span class="n">dirtygrandpa</span> <span class="o">=</span> <span class="p">[</span><span class="mi">18</span> <span class="p">,</span> <span class="mf">5.8</span><span class="p">,</span> <span class="o">.</span><span class="mi">8</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
-<span class="k">print</span> <span class="s">'Star Wars:'</span><span class="p">,</span> <span class="n">model2_fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">starwars</span><span class="p">)</span>
-<span class="k">print</span> <span class="s">'Dirty Grandpa:'</span><span class="p">,</span> <span class="n">model2_fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dirtygrandpa</span><span class="p">)</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">starwars</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">93</span><span class="p">,</span> <span class="mf">8.4</span><span class="p">,</span> <span class="mf">9.2</span><span class="p">,</span><span class="mf">9.0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">dirtygrandpa</span> <span class="o">=</span> <span class="p">[</span><span class="mi">18</span> <span class="p">,</span> <span class="mf">5.8</span><span class="p">,</span> <span class="p">.</span><span class="mi">8</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">print</span> <span class="sh">'</span><span class="s">Star Wars:</span><span class="sh">'</span><span class="p">,</span> <span class="n">model2_fit</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">starwars</span><span class="p">)</span>
+<span class="k">print</span> <span class="sh">'</span><span class="s">Dirty Grandpa:</span><span class="sh">'</span><span class="p">,</span> <span class="n">model2_fit</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">dirtygrandpa</span><span class="p">)</span>
 <span class="o">&gt;&gt;&gt;</span>  <span class="n">Star</span> <span class="n">Wars</span> <span class="n">VII</span><span class="p">:</span> <span class="mf">3.36349643</span>
 <span class="o">&gt;&gt;&gt;</span>  <span class="n">Dirty</span> <span class="n">Grandpa</span><span class="p">:</span> <span class="mf">0.52286363</span>
 </code></pre></div></div>
@@ -440,9 +440,9 @@ movie’s script or text of other reviews to see if they align with</p>
 
       <div class="page-footer">
         <!-- <div class="page-share">
-          <a href="https://twitter.com/intent/tweet?text=The "Roger-Ebertron": Modeling Roger Ebert's Movie Ratings&url=/2016/01/31/roger-ebertron/" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
-          <a href="https://facebook.com/sharer.php?u=/2016/01/31/roger-ebertron/" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
-          <a href="https://plus.google.com/share?url=/2016/01/31/roger-ebertron/" title="Share on Google+" rel="nofollow" target="_blank">Google+</a>
+          <a href="https://twitter.com/intent/tweet?text=The "Roger-Ebertron": Modeling Roger Ebert's Movie Ratings&url=https://ozzieliu.com/2016/01/31/roger-ebertron/" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
+          <a href="https://facebook.com/sharer.php?u=https://ozzieliu.com/2016/01/31/roger-ebertron/" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
+          <a href="https://plus.google.com/share?url=https://ozzieliu.com/2016/01/31/roger-ebertron/" title="Share on Google+" rel="nofollow" target="_blank">Google+</a>
         </div> -->
         <div class="page-tag">
           
@@ -464,19 +464,11 @@ movie’s script or text of other reviews to see if they align with</p>
   </div> <!-- End Page Content -->
 </article> <!-- End Article Page -->
 
+
 </div>
 
   </div>
   
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-61700249-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-61700249-1');
-</script>
-
+  
 </body>
 </html>

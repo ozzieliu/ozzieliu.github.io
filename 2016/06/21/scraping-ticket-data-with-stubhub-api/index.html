@@ -18,14 +18,14 @@
 " property="og:description">
   
   
-    <meta content="/2016/06/21/scraping-ticket-data-with-stubhub-api/" property="og:url">
+    <meta content="https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/" property="og:url">
   
   
-    <meta content="2016-06-21T22:00:00-04:00" property="article:published_time">
-    <meta content="/about/" property="article:author">
+    <meta content="2016-06-21T22:00:00-07:00" property="article:published_time">
+    <meta content="https://ozzieliu.com/about/" property="article:author">
   
   
-    <meta content="/assets/img/stubhub-stadium.png" property="og:image">
+    <meta content="https://ozzieliu.com/assets/img/stubhub-stadium.jpg" property="og:image">
   
   
     
@@ -49,14 +49,14 @@
     <meta name="twitter:title" content="Scraping 3rd-Party Ticket Prices Using Stubhub's API">
   
   
-    <meta name="twitter:url" content="/2016/06/21/scraping-ticket-data-with-stubhub-api/">
+    <meta name="twitter:url" content="https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/">
   
   
     <meta name="twitter:description" content="Journey to Data Science
 ">
   
   
-    <meta name="twitter:image:src" content="/assets/img/stubhub-stadium.png">
+    <meta name="twitter:image:src" content="https://ozzieliu.com/assets/img/stubhub-stadium.jpg">
   
 
 	<meta name="description" content="">
@@ -128,7 +128,7 @@
     </section> <!-- End Section Contact -->
     <div class="copyright">
       <p>version 2.0 (emerald city)<br>
-      2022 &copy; Ozzie Liu</p>
+      2026 &copy; Ozzie Liu</p>
     </div>
   </footer> <!-- End Footer -->
 </aside> <!-- End Sidebar -->
@@ -137,7 +137,7 @@
   <div class="page-content">
     
     <div class="page-cover-image">
-      <img class="page-image" src=/assets/img/stubhub-stadium.png alt="Scraping 3rd-Party Ticket Prices Using Stubhub's API">
+      <img class="page-image" src=/assets/img/stubhub-stadium.jpg alt="Scraping 3rd-Party Ticket Prices Using Stubhub's API">
     </div> <!-- End Page Cover Image -->
     
     <div class="wrap-content">
@@ -195,46 +195,46 @@ little different with Python.</p>
 <p>Requesting an Anthorization Token will require us to encrypt our Consumer Key
 and Consumer Secret. First I enter my StubHub user account and my API info:</p>
 
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">requests</span>
-<span class="kn">import</span> <span class="nn">base64</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">requests</span>
+<span class="kn">import</span> <span class="n">base64</span>
 
-<span class="c">## Enter user's API key, secret, and Stubhub login</span>
-<span class="n">app_token</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s">'Enter app token: '</span><span class="p">)</span>
-<span class="n">consumer_key</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s">'Enter consumer key: '</span><span class="p">)</span>
-<span class="n">consumer_secret</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s">'Enter consumer secret: '</span><span class="p">)</span>
-<span class="n">stubhub_username</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s">'Enter Stubhub username (email): '</span><span class="p">)</span>
-<span class="n">stubhub_password</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s">'Enter Stubhub password: '</span><span class="p">)</span>
+<span class="c1">## Enter user's API key, secret, and Stubhub login
+</span><span class="n">app_token</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter app token: </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">consumer_key</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter consumer key: </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">consumer_secret</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter consumer secret: </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">stubhub_username</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter Stubhub username (email): </span><span class="sh">'</span><span class="p">)</span>
+<span class="n">stubhub_password</span> <span class="o">=</span> <span class="nf">input</span><span class="p">(</span><span class="sh">'</span><span class="s">Enter Stubhub password: </span><span class="sh">'</span><span class="p">)</span>
 </code></pre></div></div>
 
 <p>Then I concat the key and secret with the colon as per the instructions, and
 create the <strong>basic authorization token</strong> by encrpyting it in base64.</p>
 
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">combo</span> <span class="o">=</span> <span class="n">consumer_key</span> <span class="o">+</span> <span class="s">':'</span> <span class="o">+</span> <span class="n">consumer_secret</span>
-<span class="n">basic_authorization_token</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">combo</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s">'utf-8'</span><span class="p">))</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">combo</span> <span class="o">=</span> <span class="n">consumer_key</span> <span class="o">+</span> <span class="sh">'</span><span class="s">:</span><span class="sh">'</span> <span class="o">+</span> <span class="n">consumer_secret</span>
+<span class="n">basic_authorization_token</span> <span class="o">=</span> <span class="n">base64</span><span class="p">.</span><span class="nf">b64encode</span><span class="p">(</span><span class="n">combo</span><span class="p">.</span><span class="nf">encode</span><span class="p">(</span><span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">))</span>
 </code></pre></div></div>
 
-<p>Now I create a <strong>post</strong> request with the appropriate headers and use <code class="highlighter-rouge">requests</code>
-to talk to StubHub. I store my response in <code class="highlighter-rouge">token_response</code>. And I retrieve 2
-fields in particular: The <code class="highlighter-rouge">access_token</code> is what I’m after, and my <code class="highlighter-rouge">user_GUID</code>
+<p>Now I create a <strong>post</strong> request with the appropriate headers and use <code class="language-plaintext highlighter-rouge">requests</code>
+to talk to StubHub. I store my response in <code class="language-plaintext highlighter-rouge">token_response</code>. And I retrieve 2
+fields in particular: The <code class="language-plaintext highlighter-rouge">access_token</code> is what I’m after, and my <code class="language-plaintext highlighter-rouge">user_GUID</code>
 will be handy for some API calls.</p>
 
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">url</span> <span class="o">=</span> <span class="s">'https://api.stubhub.com/login'</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">https://api.stubhub.com/login</span><span class="sh">'</span>
 <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s">'Content-Type'</span><span class="p">:</span><span class="s">'application/x-www-form-urlencoded'</span><span class="p">,</span>
-        <span class="s">'Authorization'</span><span class="p">:</span><span class="s">'Basic '</span><span class="o">+</span><span class="n">basic_authorization_token</span><span class="p">,}</span>
+        <span class="sh">'</span><span class="s">Content-Type</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">application/x-www-form-urlencoded</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">Authorization</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">Basic </span><span class="sh">'</span><span class="o">+</span><span class="n">basic_authorization_token</span><span class="p">,}</span>
 <span class="n">body</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s">'grant_type'</span><span class="p">:</span><span class="s">'password'</span><span class="p">,</span>
-        <span class="s">'username'</span><span class="p">:</span><span class="n">stubhub_username</span><span class="p">,</span>
-        <span class="s">'password'</span><span class="p">:</span><span class="n">stubhub_password</span><span class="p">,</span>
-        <span class="s">'scope'</span><span class="p">:</span><span class="s">'PRODUCTION'</span><span class="p">}</span>
+        <span class="sh">'</span><span class="s">grant_type</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">password</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">username</span><span class="sh">'</span><span class="p">:</span><span class="n">stubhub_username</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">password</span><span class="sh">'</span><span class="p">:</span><span class="n">stubhub_password</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">scope</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">PRODUCTION</span><span class="sh">'</span><span class="p">}</span>
 
-<span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body</span><span class="p">)</span>
 <span class="k">print</span> <span class="n">r</span>
-<span class="k">print</span> <span class="n">r</span><span class="o">.</span><span class="n">text</span>
+<span class="k">print</span> <span class="n">r</span><span class="p">.</span><span class="n">text</span>
 
-<span class="n">token_respoonse</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-<span class="n">access_token</span> <span class="o">=</span> <span class="n">token_respoonse</span><span class="p">[</span><span class="s">'access_token'</span><span class="p">]</span>
-<span class="n">user_GUID</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s">'X-StubHub-User-GUID'</span><span class="p">]</span>
+<span class="n">token_respoonse</span> <span class="o">=</span> <span class="n">r</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+<span class="n">access_token</span> <span class="o">=</span> <span class="n">token_respoonse</span><span class="p">[</span><span class="sh">'</span><span class="s">access_token</span><span class="sh">'</span><span class="p">]</span>
+<span class="n">user_GUID</span> <span class="o">=</span> <span class="n">r</span><span class="p">.</span><span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">X-StubHub-User-GUID</span><span class="sh">'</span><span class="p">]</span>
 </code></pre></div></div>
 
 <h1 id="step-2---searching-inventory-of-an-event">Step 2 - Searching Inventory of an Event</h1>
@@ -254,57 +254,57 @@ website. I leave this to the reader to explore.</p>
 <p>With the Event ID, now it’s just a matter of making a <strong>get</strong> request with the
 proper headers:</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inventory_url</span> <span class="o">=</span> <span class="s">'https://api.stubhub.com/search/inventory/v2'</span>
-<span class="n">eventid</span> <span class="o">=</span> <span class="s">'9670859'</span>
-<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s">'eventid'</span><span class="p">:</span><span class="n">eventid</span><span class="p">,</span> <span class="s">'rows'</span><span class="p">:</span><span class="mi">200</span><span class="p">}</span>
-<span class="n">headers</span><span class="p">[</span><span class="s">'Authorization'</span><span class="p">]</span> <span class="o">=</span> <span class="s">'Bearer '</span> <span class="o">+</span> <span class="n">access_token</span>
-<span class="n">headers</span><span class="p">[</span><span class="s">'Accept'</span><span class="p">]</span> <span class="o">=</span> <span class="s">'application/json'</span>
-<span class="n">headers</span><span class="p">[</span><span class="s">'Accept-Encoding'</span><span class="p">]</span> <span class="o">=</span> <span class="s">'application/json'</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inventory_url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">https://api.stubhub.com/search/inventory/v2</span><span class="sh">'</span>
+<span class="n">eventid</span> <span class="o">=</span> <span class="sh">'</span><span class="s">9670859</span><span class="sh">'</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">eventid</span><span class="sh">'</span><span class="p">:</span><span class="n">eventid</span><span class="p">,</span> <span class="sh">'</span><span class="s">rows</span><span class="sh">'</span><span class="p">:</span><span class="mi">200</span><span class="p">}</span>
+<span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">Authorization</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Bearer </span><span class="sh">'</span> <span class="o">+</span> <span class="n">access_token</span>
+<span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">Accept</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="sh">'</span><span class="s">application/json</span><span class="sh">'</span>
+<span class="n">headers</span><span class="p">[</span><span class="sh">'</span><span class="s">Accept-Encoding</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="sh">'</span><span class="s">application/json</span><span class="sh">'</span>
 
-<span class="n">inventory</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">inventory_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
+<span class="n">inventory</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">inventory_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
 </code></pre></div></div>
 
 <p>One thing to note, that this API defaults to return 100 rows. If we wany more,
-I can add <code class="highlighter-rouge">rows</code> as a parameter. See the API documentation for more details.
-<code class="highlighter-rouge">inventory</code> is my JSON results. I’ll convert it to a dictionary with</p>
+I can add <code class="language-plaintext highlighter-rouge">rows</code> as a parameter. See the API documentation for more details.
+<code class="language-plaintext highlighter-rouge">inventory</code> is my JSON results. I’ll convert it to a dictionary with</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inv</span> <span class="o">=</span> <span class="n">inventory</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inv</span> <span class="o">=</span> <span class="n">inventory</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
 </code></pre></div></div>
 
-<p>In particular, I want to see the ticket listing, so I’ll call the <code class="highlighter-rouge">listing</code> key:</p>
+<p>In particular, I want to see the ticket listing, so I’ll call the <code class="language-plaintext highlighter-rouge">listing</code> key:</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">pprint</span>
-<span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="s">'listing'</span><span class="p">])</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">pprint</span>
+<span class="n">pprint</span><span class="p">.</span><span class="nf">pprint</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="sh">'</span><span class="s">listing</span><span class="sh">'</span><span class="p">])</span>
 
-<span class="p">[{</span><span class="s">u'currentPrice'</span><span class="p">:</span> <span class="p">{</span><span class="s">u'amount'</span><span class="p">:</span> <span class="mf">663.3</span><span class="p">,</span> <span class="s">u'currency'</span><span class="p">:</span> <span class="s">u'USD'</span><span class="p">},</span>
-  <span class="s">u'deliveryMethodList'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-  <span class="s">u'deliveryTypeList'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-  <span class="s">u'dirtyTicketInd'</span><span class="p">:</span> <span class="bp">False</span><span class="p">,</span>
-  <span class="s">u'listingId'</span><span class="p">:</span> <span class="mi">1207961705</span><span class="p">,</span>
-  <span class="s">u'listingPrice'</span><span class="p">:</span> <span class="p">{</span><span class="s">u'amount'</span><span class="p">:</span> <span class="mf">560.0</span><span class="p">,</span> <span class="s">u'currency'</span><span class="p">:</span> <span class="s">u'USD'</span><span class="p">},</span>
-  <span class="s">u'quantity'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-  <span class="s">u'row'</span><span class="p">:</span> <span class="s">u'G'</span><span class="p">,</span>
-  <span class="s">u'seatNumbers'</span><span class="p">:</span> <span class="s">u'9,11'</span><span class="p">,</span>
-  <span class="s">u'sectionId'</span><span class="p">:</span> <span class="mi">659009</span><span class="p">,</span>
-  <span class="s">u'sectionName'</span><span class="p">:</span> <span class="s">u'Mezzanine Rear Sides'</span><span class="p">,</span>
-  <span class="s">u'sellerOwnInd'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-  <span class="s">u'sellerSectionName'</span><span class="p">:</span> <span class="s">u'Mezzanine Rear Sides'</span><span class="p">,</span>
-  <span class="s">u'splitOption'</span><span class="p">:</span> <span class="s">u'0'</span><span class="p">,</span>
-  <span class="s">u'splitVector'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-  <span class="s">u'ticketSplit'</span><span class="p">:</span> <span class="s">u'2'</span><span class="p">,</span>
-  <span class="s">u'zoneId'</span><span class="p">:</span> <span class="mi">105098</span><span class="p">,</span>
-  <span class="s">u'zoneName'</span><span class="p">:</span> <span class="s">u'Mezzanine Rear'</span><span class="p">},</span>
-  <span class="o">...</span>
+<span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">currentPrice</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">:</span> <span class="mf">663.3</span><span class="p">,</span> <span class="sa">u</span><span class="sh">'</span><span class="s">currency</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">},</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">deliveryMethodList</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">deliveryTypeList</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">dirtyTicketInd</span><span class="sh">'</span><span class="p">:</span> <span class="bp">False</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">listingId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1207961705</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">listingPrice</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">:</span> <span class="mf">560.0</span><span class="p">,</span> <span class="sa">u</span><span class="sh">'</span><span class="s">currency</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">},</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">quantity</span><span class="sh">'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">row</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">G</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">seatNumbers</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">9,11</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sectionId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">659009</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sectionName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Mezzanine Rear Sides</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sellerOwnInd</span><span class="sh">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">sellerSectionName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Mezzanine Rear Sides</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">splitOption</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">0</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">splitVector</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">ticketSplit</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">2</span><span class="sh">'</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">zoneId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">105098</span><span class="p">,</span>
+  <span class="sa">u</span><span class="sh">'</span><span class="s">zoneName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Mezzanine Rear</span><span class="sh">'</span><span class="p">},</span>
+  <span class="bp">...</span>
 </code></pre></div></div>
 
-<p>Now I want to convert the dictionary to a Pandas DataFrame. And since <code class="highlighter-rouge">currentPrice</code> column is a nested dictionary with ticket price and currency,
+<p>Now I want to convert the dictionary to a Pandas DataFrame. And since <code class="language-plaintext highlighter-rouge">currentPrice</code> column is a nested dictionary with ticket price and currency,
 I extract just the USD amount as a new column in my dataframe:</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="n">pd</span>
-<span class="n">listing_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="s">'listing'</span><span class="p">])</span>
-<span class="n">listing_df</span><span class="p">[</span><span class="s">'amount'</span><span class="p">]</span> <span class="o">=</span> <span class="n">listing_df</span><span class="o">.</span><span class="nb">apply</span><span class="p">(</span>
-    <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s">'currentPrice'</span><span class="p">][</span><span class="s">'amount'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">listing_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s">'tickets_listing.csv'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+<span class="n">listing_df</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nc">DataFrame</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="sh">'</span><span class="s">listing</span><span class="sh">'</span><span class="p">])</span>
+<span class="n">listing_df</span><span class="p">[</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">listing_df</span><span class="p">.</span><span class="nf">apply</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="sh">'</span><span class="s">currentPrice</span><span class="sh">'</span><span class="p">][</span><span class="sh">'</span><span class="s">amount</span><span class="sh">'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">listing_df</span><span class="p">.</span><span class="nf">to_csv</span><span class="p">(</span><span class="sh">'</span><span class="s">tickets_listing.csv</span><span class="sh">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
 </code></pre></div></div>
 
 <p>Here’s what the CSV file looks like now:</p>
@@ -321,28 +321,28 @@ about the venue?</p>
 <p>I already have the eventID, so I just add it to the new URL, and take a peek at
 the response in dict form:</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">info_url</span> <span class="o">=</span> <span class="s">'https://api.stubhub.com/catalog/events/v2/'</span> <span class="o">+</span> <span class="n">eventid</span>
-<span class="n">info</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">info_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-<span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">info_url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">https://api.stubhub.com/catalog/events/v2/</span><span class="sh">'</span> <span class="o">+</span> <span class="n">eventid</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">info_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">.</span><span class="nf">pprint</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="nf">json</span><span class="p">())</span>
 
-<span class="p">{</span><span class="s">u'ancestors'</span><span class="p">:</span> <span class="p">{</span><span class="s">u'categories'</span><span class="p">:</span> <span class="p">[{</span><span class="s">u'id'</span><span class="p">:</span> <span class="mi">174</span><span class="p">},</span> <span class="p">{</span><span class="s">u'id'</span><span class="p">:</span> <span class="mi">700188</span><span class="p">}],</span>
-                <span class="s">u'groupings'</span><span class="p">:</span> <span class="p">[{</span><span class="s">u'id'</span><span class="p">:</span> <span class="mi">1500226</span><span class="p">}],</span>
-                <span class="s">u'performers'</span><span class="p">:</span> <span class="p">[{</span><span class="s">u'id'</span><span class="p">:</span> <span class="mi">1500227</span><span class="p">}]},</span>
- <span class="s">u'bobId'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
- <span class="s">u'categories'</span><span class="p">:</span> <span class="p">{</span><span class="s">u'primaryCategory'</span><span class="p">:</span> <span class="p">{</span><span class="s">u'id'</span><span class="p">:</span> <span class="mi">700188</span><span class="p">,</span>
-                                      <span class="s">u'name'</span><span class="p">:</span> <span class="s">u'Musicals Tickets'</span><span class="p">}},</span>
- <span class="s">u'currencyCode'</span><span class="p">:</span> <span class="s">u'USD'</span><span class="p">,</span>
- <span class="s">u'description'</span><span class="p">:</span> <span class="s">u'Hamilton New York Tickets'</span><span class="p">,</span>
- <span class="s">u'eventDateLocal'</span><span class="p">:</span> <span class="s">u'2016-10-22T20:00:00-04:00'</span><span class="p">,</span>
- <span class="s">u'eventDateUTC'</span><span class="p">:</span> <span class="s">u'2016-10-23T00:00:00+0000'</span><span class="p">,</span>
- <span class="s">u'eventMeta'</span><span class="p">:</span> <span class="p">{</span><span class="s">u'keywords'</span><span class="p">:</span> <span class="s">u'Hamilton Richard Rodgers Theatre, Hamilton New York, Hamilton New York 10/22 0800 PM, Hamilton New York 10/22, Hamilton Richard Rodgers Theatre 10/22, buy, sell, tickets, ticket'</span><span class="p">,</span>
-                <span class="s">u'locale'</span><span class="p">:</span> <span class="s">u'en_US'</span><span class="p">,</span>
-                <span class="s">u'primaryAct'</span><span class="p">:</span> <span class="s">u'Hamilton New York'</span><span class="p">,</span>
-                <span class="s">u'primaryName'</span><span class="p">:</span> <span class="s">u'Hamilton New York'</span><span class="p">,</span>
-                <span class="s">u'secondaryName'</span><span class="p">:</span> <span class="s">u'Hamilton'</span><span class="p">,</span>
-                <span class="s">u'seoDescription'</span><span class="p">:</span> <span class="s">u'Hamilton 08:00 PM'</span><span class="p">,</span>
-                <span class="s">u'seoTitle'</span><span class="p">:</span> <span class="s">u'Hamilton Richard Rodgers Theatre New York Tickets - 2016-10-22'</span><span class="p">},</span>
- <span class="o">...</span> <span class="p">}</span>
+<span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">ancestors</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">categories</span><span class="sh">'</span><span class="p">:</span> <span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">174</span><span class="p">},</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">700188</span><span class="p">}],</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">groupings</span><span class="sh">'</span><span class="p">:</span> <span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1500226</span><span class="p">}],</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">performers</span><span class="sh">'</span><span class="p">:</span> <span class="p">[{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1500227</span><span class="p">}]},</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">bobId</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">categories</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">primaryCategory</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">:</span> <span class="mi">700188</span><span class="p">,</span>
+                                      <span class="sa">u</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Musicals Tickets</span><span class="sh">'</span><span class="p">}},</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">currencyCode</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton New York Tickets</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">eventDateLocal</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">2016-10-22T20:00:00-04:00</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">eventDateUTC</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">2016-10-23T00:00:00+0000</span><span class="sh">'</span><span class="p">,</span>
+ <span class="sa">u</span><span class="sh">'</span><span class="s">eventMeta</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span><span class="sa">u</span><span class="sh">'</span><span class="s">keywords</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton Richard Rodgers Theatre, Hamilton New York, Hamilton New York 10/22 0800 PM, Hamilton New York 10/22, Hamilton Richard Rodgers Theatre 10/22, buy, sell, tickets, ticket</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">locale</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">en_US</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">primaryAct</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton New York</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">primaryName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton New York</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">secondaryName</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">seoDescription</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton 08:00 PM</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sa">u</span><span class="sh">'</span><span class="s">seoTitle</span><span class="sh">'</span><span class="p">:</span> <span class="sa">u</span><span class="sh">'</span><span class="s">Hamilton Richard Rodgers Theatre New York Tickets - 2016-10-22</span><span class="sh">'</span><span class="p">},</span>
+ <span class="p">...</span> <span class="p">}</span>
 </code></pre></div></div>
 
 <p>Lots of relevant info here, and it’s just a matter of extracting what I need
@@ -382,9 +382,9 @@ changing the URL from “v1” to “v2”.</p>
 
       <div class="page-footer">
         <!-- <div class="page-share">
-          <a href="https://twitter.com/intent/tweet?text=Scraping 3rd-Party Ticket Prices Using Stubhub's API&url=/2016/06/21/scraping-ticket-data-with-stubhub-api/" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
-          <a href="https://facebook.com/sharer.php?u=/2016/06/21/scraping-ticket-data-with-stubhub-api/" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
-          <a href="https://plus.google.com/share?url=/2016/06/21/scraping-ticket-data-with-stubhub-api/" title="Share on Google+" rel="nofollow" target="_blank">Google+</a>
+          <a href="https://twitter.com/intent/tweet?text=Scraping 3rd-Party Ticket Prices Using Stubhub's API&url=https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
+          <a href="https://facebook.com/sharer.php?u=https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
+          <a href="https://plus.google.com/share?url=https://ozzieliu.com/2016/06/21/scraping-ticket-data-with-stubhub-api/" title="Share on Google+" rel="nofollow" target="_blank">Google+</a>
         </div> -->
         <div class="page-tag">
           
@@ -406,19 +406,11 @@ changing the URL from “v1” to “v2”.</p>
   </div> <!-- End Page Content -->
 </article> <!-- End Article Page -->
 
+
 </div>
 
   </div>
   
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-61700249-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-61700249-1');
-</script>
-
+  
 </body>
 </html>

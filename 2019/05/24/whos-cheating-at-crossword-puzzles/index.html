@@ -17,14 +17,14 @@
     <meta content="Using Google Trends to find out if people are searching the web for crossword puzzles answers" property="og:description">
   
   
-    <meta content="/2019/05/24/whos-cheating-at-crossword-puzzles/" property="og:url">
+    <meta content="https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/" property="og:url">
   
   
-    <meta content="2019-05-24T10:00:00-04:00" property="article:published_time">
-    <meta content="/about/" property="article:author">
+    <meta content="2019-05-24T10:00:00-07:00" property="article:published_time">
+    <meta content="https://ozzieliu.com/about/" property="article:author">
   
   
-    <meta content="/assets/img/xw-cover.png" property="og:image">
+    <meta content="https://ozzieliu.com/assets/img/xw-cover.jpg" property="og:image">
   
   
     
@@ -46,13 +46,13 @@
     <meta name="twitter:title" content="Are people “cheating” on crossword puzzles?">
   
   
-    <meta name="twitter:url" content="/2019/05/24/whos-cheating-at-crossword-puzzles/">
+    <meta name="twitter:url" content="https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/">
   
   
     <meta name="twitter:description" content="Using Google Trends to find out if people are searching the web for crossword puzzles answers">
   
   
-    <meta name="twitter:image:src" content="/assets/img/xw-cover.png">
+    <meta name="twitter:image:src" content="https://ozzieliu.com/assets/img/xw-cover.jpg">
   
 
 	<meta name="description" content="Using Google Trends to find out if people are searching the web for crossword puzzles answers">
@@ -124,7 +124,7 @@
     </section> <!-- End Section Contact -->
     <div class="copyright">
       <p>version 2.0 (emerald city)<br>
-      2022 &copy; Ozzie Liu</p>
+      2026 &copy; Ozzie Liu</p>
     </div>
   </footer> <!-- End Footer -->
 </aside> <!-- End Sidebar -->
@@ -133,7 +133,7 @@
   <div class="page-content">
     
     <div class="page-cover-image">
-      <img class="page-image" src=/assets/img/xw-cover.png alt="Are people “cheating” on crossword puzzles?">
+      <img class="page-image" src=/assets/img/xw-cover.jpg alt="Are people “cheating” on crossword puzzles?">
     </div> <!-- End Page Cover Image -->
     
     <div class="wrap-content">
@@ -171,19 +171,19 @@
 
 <p><img src="/assets/img/xw-corrida.png" alt="corrida-trends" /></p>
 
-<p>By default, Google Trends show weekly data in the UI. But we can use the Python package <code class="highlighter-rouge">pytrends</code> to get more granular data through Google’s API</p>
+<p>By default, Google Trends show weekly data in the UI. But we can use the Python package <code class="language-plaintext highlighter-rouge">pytrends</code> to get more granular data through Google’s API</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">pytrends.request</span> <span class="kn">import</span> <span class="n">TrendReq</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="n">pd</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">pytrends.request</span> <span class="kn">import</span> <span class="n">TrendReq</span>
+<span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+<span class="kn">import</span> <span class="n">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 
-<span class="n">pytrends</span> <span class="o">=</span> <span class="n">TrendReq</span><span class="p">(</span><span class="n">hl</span><span class="o">=</span><span class="s">'en-US'</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="mi">360</span><span class="p">)</span>
-<span class="n">kw_list</span> <span class="o">=</span> <span class="p">[</span><span class="s">"death in the afternoon"</span><span class="p">]</span>
-<span class="n">pytrends</span><span class="o">.</span><span class="n">build_payload</span><span class="p">(</span><span class="n">kw_list</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="s">'today 3-m'</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="s">''</span><span class="p">,</span> <span class="n">gprop</span><span class="o">=</span><span class="s">''</span><span class="p">)</span>
+<span class="n">pytrends</span> <span class="o">=</span> <span class="nc">TrendReq</span><span class="p">(</span><span class="n">hl</span><span class="o">=</span><span class="sh">'</span><span class="s">en-US</span><span class="sh">'</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="mi">360</span><span class="p">)</span>
+<span class="n">kw_list</span> <span class="o">=</span> <span class="p">[</span><span class="sh">"</span><span class="s">death in the afternoon</span><span class="sh">"</span><span class="p">]</span>
+<span class="n">pytrends</span><span class="p">.</span><span class="nf">build_payload</span><span class="p">(</span><span class="n">kw_list</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="sh">'</span><span class="s">today 3-m</span><span class="sh">'</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="sh">''</span><span class="p">,</span> <span class="n">gprop</span><span class="o">=</span><span class="sh">''</span><span class="p">)</span>
 
-<span class="n">trend_df</span> <span class="o">=</span> <span class="n">pytrends</span><span class="o">.</span><span class="n">interest_over_time</span><span class="p">()</span>
-<span class="n">_</span> <span class="o">=</span> <span class="n">trend_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
-<span class="n">_</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s">'Daily Google Search Trend Index'</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s">'left'</span><span class="p">,</span> <span class="n">fontdict</span><span class="o">=</span><span class="p">{</span><span class="s">'fontweight'</span><span class="p">:</span><span class="s">'extra bold'</span><span class="p">})</span>
+<span class="n">trend_df</span> <span class="o">=</span> <span class="n">pytrends</span><span class="p">.</span><span class="nf">interest_over_time</span><span class="p">()</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">.</span><span class="nf">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">_</span><span class="p">.</span><span class="nf">set_title</span><span class="p">(</span><span class="sh">'</span><span class="s">Daily Google Search Trend Index</span><span class="sh">'</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="sh">'</span><span class="s">left</span><span class="sh">'</span><span class="p">,</span> <span class="n">fontdict</span><span class="o">=</span><span class="p">{</span><span class="sh">'</span><span class="s">fontweight</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">extra bold</span><span class="sh">'</span><span class="p">})</span>
 </code></pre></div></div>
 
 <p><img src="/assets/img/xw-dita-plt.png" alt="dita-trend-plt" /></p>
@@ -204,34 +204,32 @@
   <p>54 Across: Issa of “Insecure”</p>
 </blockquote>
 
-<script type="text/javascript" src="https://ssl.gstatic.com/trends_nrtr/1754_RC01/embed_loader.js"></script>
-
-<script type="text/javascript"> trends.embed.renderExploreWidget("TIMESERIES", {"comparisonItem":[{"keyword":"Issa of \"Insecure\"","geo":"US","time":"2018-05-11 2019-05-11"}],"category":0,"property":""}, {"exploreQuery":"geo=US&q=Issa%20of%20%22Insecure%22&date=today 12-m","guestPath":"https://trends.google.com:443/trends/embed/"}); </script>
+<p><img src="/assets/img/xw-issa.png" alt="issa-trends" /></p>
 
 <p>The popularity of Issa Rae, star of Insecure and many other TV shows make it more difficult to spot the spike on 3/28. We’ll need a baseline. We can arbitrary decide on a baseline of 6 weeks and see what looks like with a few lines in Python:</p>
 
-<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<div class="language-py highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
 
 <span class="k">def</span> <span class="nf">get_daily_trends</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">pytrends</span><span class="p">):</span>
     <span class="n">kw_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">keyword</span><span class="p">]</span>
-    <span class="n">pytrends</span><span class="o">.</span><span class="n">build_payload</span><span class="p">(</span><span class="n">kw_list</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="s">'today 12-m'</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="s">''</span><span class="p">,</span> <span class="n">gprop</span><span class="o">=</span><span class="s">''</span><span class="p">)</span>
-    <span class="n">trend_df</span> <span class="o">=</span> <span class="n">pytrends</span><span class="o">.</span><span class="n">interest_over_time</span><span class="p">()</span>
+    <span class="n">pytrends</span><span class="p">.</span><span class="nf">build_payload</span><span class="p">(</span><span class="n">kw_list</span><span class="p">,</span> <span class="n">cat</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeframe</span><span class="o">=</span><span class="sh">'</span><span class="s">today 12-m</span><span class="sh">'</span><span class="p">,</span> <span class="n">geo</span><span class="o">=</span><span class="sh">''</span><span class="p">,</span> <span class="n">gprop</span><span class="o">=</span><span class="sh">''</span><span class="p">)</span>
+    <span class="n">trend_df</span> <span class="o">=</span> <span class="n">pytrends</span><span class="p">.</span><span class="nf">interest_over_time</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">trend_df</span>
 
 <span class="k">def</span> <span class="nf">calculate_uplift</span><span class="p">(</span><span class="n">trend_df</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">spike_week</span><span class="p">,</span> <span class="n">baseline_window</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
-    <span class="n">baseline_week_start</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">spike_week</span><span class="p">,</span> <span class="s">'</span><span class="si">%</span><span class="s">Y-</span><span class="si">%</span><span class="s">m-</span><span class="si">%</span><span class="s">d'</span><span class="p">)</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="n">baseline_window</span><span class="p">)</span>
-    <span class="n">baseline_week_end</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">spike_week</span><span class="p">,</span> <span class="s">'</span><span class="si">%</span><span class="s">Y-</span><span class="si">%</span><span class="s">m-</span><span class="si">%</span><span class="s">d'</span><span class="p">)</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">baseline_week_start</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">.</span><span class="nf">strptime</span><span class="p">(</span><span class="n">spike_week</span><span class="p">,</span> <span class="sh">'</span><span class="s">%Y-%m-%d</span><span class="sh">'</span><span class="p">)</span> <span class="o">-</span> <span class="nf">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="n">baseline_window</span><span class="p">)</span>
+    <span class="n">baseline_week_end</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">.</span><span class="nf">strptime</span><span class="p">(</span><span class="n">spike_week</span><span class="p">,</span> <span class="sh">'</span><span class="s">%Y-%m-%d</span><span class="sh">'</span><span class="p">)</span> <span class="o">-</span> <span class="nf">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-    <span class="n">baseline_average</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">[</span><span class="n">baseline_week_start</span><span class="p">:</span><span class="n">baseline_week_end</span><span class="p">][</span><span class="n">keyword</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-    <span class="n">spike_value</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">[</span><span class="n">spike_week</span><span class="p">:</span><span class="n">spike_week</span><span class="p">][</span><span class="n">keyword</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">baseline_average</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">[</span><span class="n">baseline_week_start</span><span class="p">:</span><span class="n">baseline_week_end</span><span class="p">][</span><span class="n">keyword</span><span class="p">].</span><span class="nf">mean</span><span class="p">()</span>
+    <span class="n">spike_value</span> <span class="o">=</span> <span class="n">trend_df</span><span class="p">[</span><span class="n">spike_week</span><span class="p">:</span><span class="n">spike_week</span><span class="p">][</span><span class="n">keyword</span><span class="p">].</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">spike_value</span> <span class="o">/</span> <span class="n">baseline_average</span>
 
 
-<span class="n">keyword</span> <span class="o">=</span> <span class="s">'Issa of "Insecure"'</span>
-<span class="n">issa_df</span> <span class="o">=</span> <span class="n">get_daily_trends</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">pytrends</span><span class="p">)</span>
-<span class="n">calculate_uplift</span><span class="p">(</span><span class="n">issa_df</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="s">'2019-03-24'</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">keyword</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Issa of </span><span class="sh">"</span><span class="s">Insecure</span><span class="sh">"'</span>
+<span class="n">issa_df</span> <span class="o">=</span> <span class="nf">get_daily_trends</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">pytrends</span><span class="p">)</span>
+<span class="nf">calculate_uplift</span><span class="p">(</span><span class="n">issa_df</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="sh">'</span><span class="s">2019-03-24</span><span class="sh">'</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
 
 <span class="o">&gt;&gt;&gt;</span> <span class="n">Uplift</span> <span class="n">of</span> <span class="mf">2.74</span><span class="n">x</span>
 </code></pre></div></div>
@@ -332,9 +330,9 @@
 
       <div class="page-footer">
         <!-- <div class="page-share">
-          <a href="https://twitter.com/intent/tweet?text=Are people “cheating” on crossword puzzles?&url=/2019/05/24/whos-cheating-at-crossword-puzzles/" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
-          <a href="https://facebook.com/sharer.php?u=/2019/05/24/whos-cheating-at-crossword-puzzles/" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
-          <a href="https://plus.google.com/share?url=/2019/05/24/whos-cheating-at-crossword-puzzles/" title="Share on Google+" rel="nofollow" target="_blank">Google+</a>
+          <a href="https://twitter.com/intent/tweet?text=Are people “cheating” on crossword puzzles?&url=https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/" title="Share on Twitter" rel="nofollow" target="_blank">Twitter</a>
+          <a href="https://facebook.com/sharer.php?u=https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/" title="Share on Facebook" rel="nofollow" target="_blank">Facebook</a>
+          <a href="https://plus.google.com/share?url=https://ozzieliu.com/2019/05/24/whos-cheating-at-crossword-puzzles/" title="Share on Google+" rel="nofollow" target="_blank">Google+</a>
         </div> -->
         <div class="page-tag">
           
@@ -354,19 +352,11 @@
   </div> <!-- End Page Content -->
 </article> <!-- End Article Page -->
 
+
 </div>
 
   </div>
   
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-61700249-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-61700249-1');
-</script>
-
+  
 </body>
 </html>
