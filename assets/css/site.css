@@ -70,6 +70,12 @@ img { height: auto; }
 .nav-links a, .footer-links a { color: var(--muted); text-decoration: none; font-size: 15px; display: inline-block; padding: 10px 0; }
 .nav-links a:hover, .footer-links a:hover { color: var(--hover); }
 
+.nav-social { list-style: none; margin: 0 0 0 -8px; padding: 0; display: flex; gap: 0; }
+.nav-social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); }
+.nav-social a:hover { color: var(--hover); }
+.nav { column-gap: 16px; }
+.brand { margin-right: auto; }
+
 .site-footer { border-top: 1px solid var(--line); margin-top: 64px; }
 .footer-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -172,6 +178,13 @@ pre code { padding: 0; background: none; font-size: 14px; white-space: pre; }
 
 /* About, contact, archive, 404 */
 .about-me h1, .contact-me h1, .blog-tags h1, .page-not-found h1 { font-size: 40px; margin: 0 0 16px; }
+.about-intro { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+.about-intro h1 { margin: 0; }
+.about-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.about-roles { list-style: none; padding: 0; }
+.about-roles li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.about-roles span { display: block; color: var(--muted); font-size: 14px; }
+.about-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .about-me h2 { font-size: 26px; margin: 36px 0 8px; }
 .about-me pre { background: var(--card); white-space: pre-wrap; }
 .blog-tags .tags { margin-top: 16px; }
